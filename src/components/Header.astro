@@ -1,0 +1,16 @@
+---
+import NavMenu from './NavMenu.astro';
+import logo from '../assets/logo-lisman-integrados.svg?url';
+---
+<header class="cab">
+  <div class="sec">
+    <div class="row">
+      <div class="col" style="--w:20.265%"><div class="wrap">
+        <div class="w img cab-logo"><a href="/"><img src={logo} width="495" height="496" alt="Grupolisman Integrados, inicio" fetchpriority="high" /></a></div>
+      </div></div>
+      <div class="col" style="--w:79.735%"><div class="wrap wrap-mid">
+        <div class="w"><NavMenu id="menu-cabecera" /></div>
+      </div></div>
+    </div>
+  </div>
+</header>

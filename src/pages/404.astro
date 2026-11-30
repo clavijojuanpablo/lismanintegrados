@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Página no encontrada" noindex>
+  <div class="error">
+    <h1>No se ha podido encontrar la página.</h1>
+    <p>Parece que no se ha encontrado nada en esta ubicación.</p>
+  </div>
+</Base>
+
+<style>
+  .error { width: 100%; margin-inline: auto; }
+  @media (max-width: 575px) { .error { padding-inline: 10px; } }
+  @media (min-width: 576px) { .error { max-width: 500px; } }
+  @media (min-width: 768px) { .error { max-width: 600px; } }
+  @media (min-width: 992px) { .error { max-width: 800px; } }
+  @media (min-width: 1200px) { .error { max-width: 1140px; } }
+</style>

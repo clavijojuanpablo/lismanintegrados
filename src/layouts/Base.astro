@@ -1,0 +1,65 @@
+---
+import '../styles/base.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+import { SITE_NAME, SOCIAL } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  published?: string;
+  noindex?: boolean;
+}
+const { title, description, image, published, noindex } = Astro.props;
+const fullTitle = `${title} - ${SITE_NAME}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = image && new URL(image, Astro.site).href;
+const org = `${Astro.site}#organization`;
+const graph = [
+  {
+    '@type': 'Organization', '@id': org, name: SITE_NAME, url: Astro.site?.href,
+    logo: new URL('/favicon-192.png', Astro.site).href,
+    sameAs: SOCIAL.filter((s) => /facebook|instagram|linkedin/.test(s.icon)).map((s) => s.href),
+  },
+  published
+    ? { '@type': 'Article', headline: title, datePublished: published, image: ogImage, mainEntityOfPage: canonical, inLanguage: 'es', publisher: { '@id': org } }
+    : { '@type': 'WebPage', '@id': canonical, url: canonical, name: fullTitle, inLanguage: 'es' },
+];
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:type" content={published ? 'article' : 'website'} />
+    <meta property="og:title" content={fullTitle} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={SITE_NAME} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" />
+    <link rel="icon" href="/favicon-192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <slot name="header"><Header /></slot>
+    <main id="contenido"><slot /></main>
+    <Footer />
+    <CookieBanner />
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

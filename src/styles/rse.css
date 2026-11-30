@@ -1,0 +1,27 @@
+.rse { padding: 100px 50px 0; }
+.rse-titulo h1 { font: inherit; margin: 0; }
+.rse-div { --dw: 30%; --dmt: -10px; }
+.rse-foto { z-index: 10; margin-top: -20px; }
+.rse-foto img { width: 75%; height: 63vh; object-fit: cover; border-radius: 20px; }
+/* Pink frame: anchored to the bottom of the column and pulled up and to the right. */
+.rse-marco { display: flow-root; right: 0; bottom: 0; z-index: 5; width: 100%; }
+.rse-marco > div { margin: -595px -40px 0 0; }
+.rse-marco img { width: 70%; height: 63vh; object-fit: cover; border-radius: 20px; }
+.rse2 { padding: 50px 50px 100px; }
+.rse-ambitos { margin-top: 25px; }
+.rse-ambitos.rse-ambitos { margin-bottom: 50px; }
+@media (max-width: 1024px) {
+  .rse { padding: 25px 50px 0; }
+  .rse-titulo { text-align: center; }
+  .rse-div { --dw: 36%; }
+  .rse-imagen .wrap { margin-top: 100px; padding: 0; }
+}
+@media (max-width: 767px) {
+  .rse { padding: 25px 15px 0; }
+  .rse-titulo { font-size: 30px; line-height: 1.4em; }
+  .rse-imagen .wrap { margin-top: 0; padding-top: 50px; }
+  .rse-foto { margin-top: 0; }
+  .rse-marco { right: 22.4px; width: auto; }
+  .rse-marco > div { margin: 0; }
+  .rse2 { padding: 50px 15px; }
+}

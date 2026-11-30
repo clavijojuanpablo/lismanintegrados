@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+interface Props { title: string }
+const url = encodeURIComponent(new URL(Astro.url.pathname, Astro.site).href);
+const text = encodeURIComponent(Astro.props.title);
+const links = [
+  { icon: 'facebook', label: 'Facebook', color: '#3b5998', href: `https://www.facebook.com/sharer.php?u=${url}` },
+  { icon: 'twitter', label: 'Twitter', color: '#1da1f2', href: `https://twitter.com/intent/tweet?text=${text}&url=${url}` },
+  { icon: 'linkedin', label: 'LinkedIn', color: '#0077b5', href: `https://www.linkedin.com/sharing/share-offsite/?url=${url}` },
+  { icon: 'whatsapp', label: 'WhatsApp', color: '#25d366', href: `https://api.whatsapp.com/send?text=*${text}*%0A${url}` },
+  { icon: 'telegram', label: 'Telegram', color: '#2ca5e0', href: `https://telegram.me/share/url?url=${url}&text=${text}` },
+  { icon: 'envelope', label: 'correo', color: '#ea4335', href: `mailto:?subject=${text}&body=${url}` },
+];
+---
+<div class="compartir">
+  {links.map((l) => <a href={l.href} target="_blank" rel="noopener" style={`background:${l.color}`} aria-label={`Compartir en ${l.label}`}><Icon name={l.icon} /></a>)}
+  <button type="button" style="background:#aaa" aria-label="Imprimir" data-imprimir><Icon name="print" /></button>
+</div>
+<script>
+  document.querySelector('[data-imprimir]')?.addEventListener('click', () => print());
+</script>

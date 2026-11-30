@@ -1,0 +1,18 @@
+.con { padding: 100px 50px 75px; }
+.con-titulo h1 { font: inherit; margin: 0 0 14.4px; }
+.con-div { --dw: 30%; --dmt: -20px; }
+.con-texto { margin-top: -10px; color: var(--gris); }
+.con-redes .redes { --icono: 25px; --gap: 25px; --radio: 10%; --fondo-red: var(--azul); }
+.con-form { padding: 50px 25px 0; }
+.con-mapa { padding: 0 15px; }
+.con-mapa .overlay { background: var(--rosa); opacity: .74; }
+.con-mapa .wrap { padding: 0; }
+.con-mapa .w { margin: 75px 0; overflow: hidden; line-height: 0; }
+.con-mapa iframe { width: 100%; max-width: 100%; height: 300px; border: 0; line-height: 1; }
+@media (min-width: 1025px) { .con-mapa { background-attachment: fixed; } }
+@media (max-width: 1024px) { .con { padding: 25px 50px; } }
+@media (max-width: 767px) {
+  .con { padding: 25px 15px; }
+  .con-titulo { text-align: center; }
+}
+.con-form .campo-enviar { margin-top: 1px; }

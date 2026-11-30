@@ -1,0 +1,13 @@
+---
+title: "En Sus Zapatos: Una Mirada A La Inclusión Laboral"
+date: '2025-02-17T23:13:22'
+image: ../../assets/blog/en-sus-zapatos-una-mirada-a-la-inclusion-laboral.png
+excerpt: "¿Alguna vez te has detenido a pensar cómo sería vivir con una condición física, psicológica o cognitiva diferente? ¿Cómo cambiaría tu día a día sí de repente el mundo no estuviera diseñado para ti? Puede que nunca te lo hayas preguntado, pero para muchas personas con discapacidad, esta es su realidad cotidiana."
+variant: clasico
+---
+<p>¿Alguna vez te has detenido a pensar cómo sería vivir con una condición física, psicológica o cognitiva diferente? ¿Cómo cambiaría tu día a día sí de repente el mundo no estuviera diseñado para ti? Puede que nunca te lo hayas preguntado, pero para muchas personas con discapacidad, esta es su realidad cotidiana.</p>
+<p>Imagínate por un momento en su lugar. Cada escalón sin rampa, cada puerta demasiado estrecha, cada oportunidad laboral que se cierra sin razón aparente. Ahora, piensa en lo que significaría tener un entorno accesible, compañeros de trabajo que entiendan y apoyen tu realidad, y una empresa que valore tu talento por encima de cualquier otra consideración.</p>
+<p>En Grupolisman Integrados, creemos que esto no debería ser solo un ejercicio de imaginación. Somos un Centro Especial de Empleo que trabaja cada día para hacer de la inclusión una realidad, generando oportunidades laborales para personas con discapacidad. Pero no se trata solo de ofrecer trabajo, sino de crear espacios donde cada persona pueda crecer, aportar y sentirse parte de un equipo.</p>
+<p>La inclusión no es un acto de generosidad, es una cuestión de justicia y, además, de enriquecimiento mutuo. Las empresas que se abren a la diversidad descubren que contar con distintos puntos de vista impulsa la creatividad, la innovación y el compromiso. Y las personas con discapacidad encuentran la oportunidad de demostrar sus capacidades y contribuir activamente a la sociedad.</p>
+<p>Por eso, te invitamos a ponerte en sus zapatos, a cambiar de perspectiva, a reflexionar sobre la importancia de la inclusión y a ser parte del cambio. Porque la inclusión no es un favor, es un derecho. Y en Grupolisman Integrados, trabajamos cada día para hacerlo posible.</p>
+<p>Si compartes nuestra visión y quieres formar parte de un entorno laboral inclusivo, ¡estamos aquí para ti! Ya sea que busques empleo o una empresa que apueste por la diversidad, en <a href="/"><span style="color: #0000ff;"><strong><em><u>Grupolisman Integrados </u></em></strong></span></a>tenemos un lugar para ti. Descubre cómo juntos podemos construir un futuro más accesible y equitativo para todos.</p>

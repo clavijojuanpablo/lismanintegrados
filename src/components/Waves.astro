@@ -1,0 +1,22 @@
+---
+// Decorative line animation (Lottie). Plays once when it enters the viewport.
+import src from '../assets/ondas.json?url';
+interface Props { top: number }
+---
+<div class="ondas" style={`margin-top:${Astro.props.top}px`} data-ondas={src} aria-hidden="true"><div></div></div>
+<style>
+  .ondas { position: absolute; width: 100%; padding: 10px; opacity: .5; pointer-events: none; }
+  .ondas > div { aspect-ratio: 1988 / 554; }
+</style>
+<script>
+  for (const el of document.querySelectorAll<HTMLElement>('[data-ondas]')) {
+    new IntersectionObserver(async (entries, io) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const { default: lottie } = await import('lottie-web/build/player/lottie_light');
+      const anim = lottie.loadAnimation({ container: el.firstElementChild!, path: el.dataset.ondas!, renderer: 'svg', loop: false, autoplay: !still });
+      if (still) anim.addEventListener('DOMLoaded', () => anim.goToAndStop(anim.totalFrames - 1, true));
+    }).observe(el);
+  }
+</script>

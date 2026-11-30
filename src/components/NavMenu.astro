@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+import { NAV } from '../data/site';
+interface Props { id: string; label?: string }
+const { id, label = 'Menú principal' } = Astro.props;
+const path = Astro.url.pathname;
+const current = (href: string) =>
+  path === href || (href === '/publicaciones/' && /^\/publicaciones\/\d+\/$/.test(path)) ? 'page' : undefined;
+---
+<nav class="menu" aria-label={label}>
+  <div class="menu-principal">
+    <ul>{NAV.map((i) => <li><a href={i.href} aria-current={current(i.href)}>{i.label}</a></li>)}</ul>
+  </div>
+  <button class="menu-boton" type="button" aria-expanded="false" aria-controls={id} aria-label="Menú"><Icon name="menu-bar" /><Icon name="close" /></button>
+  <div class="menu-movil" id={id}>
+    <ul>{NAV.map((i) => <li><a href={i.href} aria-current={current(i.href)}>{i.label}</a></li>)}</ul>
+  </div>
+</nav>

@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Divider from '../components/Divider.astro';
+import Icon from '../components/Icon.astro';
+import Shape from '../components/Shape.astro';
+import ShareButtons from '../components/ShareButtons.astro';
+import { getPosts, shortDate, time, datePath, plainText } from '../data/posts';
+import '../styles/articulo.css';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({ params: { slug: post.id }, props: { post, newer: posts[i - 1], older: posts[i + 1] } }));
+}
+const { post, newer, older } = Astro.props;
+const { title, date, image, excerpt, variant, hideTitle, smallText, looseLists } = post.data;
+const { Content } = await render(post);
+---
+
+<Base title={title} description={plainText(excerpt)} image={image.src} published={date}>
+  <article class:list={['sec art', `art-${variant}`]}>
+    <div class="row"><div class="col"><div class="wrap art-wrap">
+      <div class="w art-volver">
+        <div><a class="icono" href="/publicaciones/" tabindex="-1" aria-hidden="true"><Icon name="arrow-alt-circle-left" /></a></div>
+        <div><h3><a href="/publicaciones/">Volver a las publicaciones</a></h3></div>
+      </div>
+      <ul class="w art-datos">
+        <li><a href={datePath(date)}><span><Icon name="calendar" /></span><time datetime={date}>{shortDate(date)}</time></a></li>
+        <li><span><Icon name="clock" /></span><time>{time(date)}</time></li>
+      </ul>
+      <div class:list={['w art-titulo', hideTitle && 'sr-only']}><h1>{title}</h1></div>
+      <Divider class="art-div" center="always" />
+      <div class="row row-full"><div class="col"><div class="wrap">
+        <div class="w img art-foto"><Image src={image} widths={[400, 850, 1280]} sizes="(max-width: 900px) 100vw, 850px" quality={85} alt="" loading="eager" /></div>
+        <Shape icon="circle" class="art-f1" anim="rotateInUpRight" delay={500} slow />
+        <Shape icon="square" class="art-f2" anim="bounceInRight" delay={500} slow />
+        <Shape icon="square" class="art-f3" anim="slideInLeft" delay={500} slow />
+      </div></div></div>
+      <div class:list={['w texto art-cuerpo', smallText && 'art-pequeno', looseLists && 'art-listas']}><Content /></div>
+      <div class="w art-comparte"><p>¡Comparte esta publicación!</p></div>
+      <div class="w art-redes"><ShareButtons title={title} /></div>
+      <nav class="w art-nav" aria-label="Otras publicaciones">
+        <div>{older && <a href={`/${older.id}/`} rel="prev"><Icon name="angle-left" /><span class="txt"><span class="lab">Anterior</span><span class="tit">{older.data.title}</span></span></a>}</div>
+        <div class="sep"></div>
+        <div>{newer && <a href={`/${newer.id}/`} rel="next"><span class="txt"><span class="lab">Siguiente</span><span class="tit">{newer.data.title}</span></span><Icon name="angle-right" /></a>}</div>
+      </nav>
+    </div></div></div>
+  </article>
+</Base>

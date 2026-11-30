@@ -1,0 +1,40 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Divider from '../components/Divider.astro';
+import Waves from '../components/Waves.astro';
+import ContactForm from '../components/ContactForm.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import fondo from '../assets/fondo-reunion.png';
+import '../styles/contacto.css';
+
+const bg = await getImage({ src: fondo, format: 'webp' });
+const direccion = 'Avenida de Los Pirineos 9. Local 2 28703 San Sebastián de los Reyes';
+---
+
+<Base
+  title="Contacto"
+  description="¿Quieres contactarte con nosotros, tienes una pregunta o sugerencia o deseas tener más información sobre oportunidades de empleo o cómo incorporar a tu plantilla a personas con discapacidad?"
+>
+  <Waves top={46} />
+  <section class="sec con">
+    <div class="row">
+      <div class="col" style="--w:53.402%"><div class="wrap">
+        <div class="w titulo con-titulo"><h1>CONTACTO</h1></div>
+        <Divider class="con-div" center="mobile" />
+        <div class="w texto con-texto"><p>¿Quieres contactarte con nosotros, tienes una pregunta o sugerencia o deseas tener más información sobre oportunidades de empleo o cómo incorporar a tu plantilla a personas con discapacidad?&nbsp;</p></div>
+        <div class="w con-redes"><SocialLinks /></div>
+      </div></div>
+      <div class="col" style="--w:46.598%"><div class="wrap">
+        <div class="w con-form"><ContactForm /></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="sec con-mapa" style={`background-image:url(${bg.src})`}>
+    <div class="overlay"></div>
+    <div class="row"><div class="col"><div class="wrap wrap-mid">
+      <div class="w"><iframe loading="lazy" src={`https://maps.google.com/maps?q=${encodeURIComponent(direccion)}&t=m&z=15&output=embed&iwloc=near`} title={direccion}></iframe></div>
+    </div></div></div>
+  </section>
+</Base>

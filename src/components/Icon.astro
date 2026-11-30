@@ -1,0 +1,10 @@
+---
+// Glyphs: Font Awesome Free 5.15 (CC BY 4.0) and Elementor icons (menu-bar, close, caret-down).
+interface Props { name: string }
+const { name } = Astro.props;
+const files = import.meta.glob<string>('../icons/*.svg', { query: '?raw', import: 'default', eager: true });
+const raw = files[`../icons/${name}.svg`];
+if (!raw) throw new Error(`Icon not found: ${name}`);
+const svg = raw.replace(/<!--.*?-->/s, '').replace('<svg', '<svg aria-hidden="true" focusable="false"');
+---
+<i class="ico" set:html={svg} />

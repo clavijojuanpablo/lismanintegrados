@@ -1,0 +1,27 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import escudo from '../assets/escudo-lisman.png';
+import fondo from '../assets/fondo-reunion.png';
+const bg = await getImage({ src: fondo, format: 'webp' });
+---
+
+<Base title="Mantenimiento" noindex>
+  <section class="sec man" style={`background-image:url(${bg.src})`}>
+    <div class="overlay"></div>
+    <div class="row"><div class="col"><div class="wrap">
+      <div class="w caja-imagen"><div>
+        <figure><Image src={escudo} widths={[200, 400]} sizes="160px" alt="Escudo de Lisman" /></figure>
+        <div class="contenido"><h3>¡Disculpa las molestias!</h3><p>Estamos realizando mejoras en nuestro sitio web para ofrecerte una experiencia aún mejor. Estamos trabajando arduamente para completar las actualizaciones lo antes posible. Mientras tanto, agradecemos tu paciencia y comprensión. Si necesitas asistencia o tienes alguna pregunta, no dudes en contactarnos a través de <strong>info@grupolismanintegrados.com</strong> o <strong>682330000</strong>. Estamos aquí para ayudarte. Gracias por tu comprensión y por ser parte de nuestra comunidad. El equipo de Grupolisman Integrados</p></div>
+      </div></div>
+    </div></div></div>
+  </section>
+</Base>
+
+<style>
+  .man { margin-bottom: -70px; padding: 0 50px; background-color: #ffffff9c; background-position: center; background-size: cover; background-repeat: no-repeat; }
+  .overlay { background: #fff; opacity: .94; }
+  .caja-imagen { --fig: 12%; --fig-gap: 15px; }
+  .row { align-items: center; }
+  @media (min-width: 768px) { .man { height: 100vh; } .row { height: 100%; } }
+</style>

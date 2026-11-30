@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Divider from '../components/Divider.astro';
+import Shape from '../components/Shape.astro';
+import IconBox from '../components/IconBox.astro';
+import mision from '../assets/mision.png';
+import vision from '../assets/vision.png';
+import equipo from '../assets/nosotros-equipo.jpg';
+import mesa from '../assets/nosotros-mesa.jpg';
+import '../styles/nosotros.css';
+---
+
+<Base
+  title="Nosotros"
+  description="Grupolisman Integrados es un Centro Especial de Empleo con número de calificación 438, domiciliado en Madrid y creado en 2024 por dos empresarias conscientes de la necesidad de aportar a la sociedad, al sector productivo y al bienestar de las personas con discapacidad y de sus familias."
+>
+  <section class="sec nos">
+    <div class="row">
+      <div class="col"><div class="wrap nos-wrap">
+        <div class="w titulo nos-titulo"><h1>¿QUIÉNES SOMOS?</h1></div>
+        <Divider class="nos-div" center="tablet" />
+
+        <div class="row row-full">
+          <div class="col nos-texto" style="--w:56.619%;--wt:100%"><div class="wrap">
+            <div class="w texto nos-intro"><p><strong>Grupolisman Integrados</strong> es un Centro Especial de Empleo con número de calificación 438, domiciliado en Madrid y creado en 2024 por dos empresarias conscientes de la necesidad de aportar a la sociedad, al sector productivo y al bienestar de las personas con discapacidad y de sus familias.</p></div>
+            <div class="w caja-imagen nos-caja" data-anim="fadeInUp"><div>
+              <figure><Image src={mision} alt="" quality={95} /></figure>
+              <div class="contenido"><p><b>Nuestra misión</b> es responder de forma real y efectiva a las necesidades de nuestros clientes y que están asociadas a las actividades mercantiles de la compañía bajo dos actitudes fundamentales: En primer lugar, <b>“la credibilidad”</b>, que ha de ser entendida como la capacidad de decir la verdad, siendo honestos en los planteamientos que se realizan ante los clientes. En segundo lugar, <b>“la confianza”</b>, que ha de ser entendida como parte del reconocimiento que se produce al ser veraz y consecuente con los planteamientos que se realizan a los clientes, empleados y proveedores.</p></div>
+            </div></div>
+            <div class="w caja-imagen nos-caja nos-vision" data-anim="fadeInUp" data-delay="500"><div>
+              <figure><Image src={vision} alt="" quality={95} /></figure>
+              <div class="contenido"><p><b>Nuestra visión</b> es buscar día a día fortalecer y cohesionar al “capital humano” en principios y valores, haciéndoles plenamente conscientes de los compromisos con los clientes. Desde el nacimiento de GRUPOLISMAN – S.A.I. se ha abogado por la igualdad de oportunidades y la integración de diferentes colectivos, favoreciendo con ello una cultura orientada hacia la diversidad organizativa.</p></div>
+            </div></div>
+          </div></div>
+          <div class="col nos-imagen" style="--w:43.347%;--wt:100%"><div class="wrap">
+            <div class="w img nos-foto"><Image src={equipo} alt="Tres personas trabajan en una mesa de oficina" quality={85} loading="eager" /></div>
+            <Shape icon="square" class="nos-f1" anim="fadeInUp" delay={500} />
+            <Shape icon="square" class="nos-f2" anim="fadeInDown" delay={500} />
+          </div></div>
+        </div>
+
+        <div class="w titulo nos-valores"><h2>Nuestros Valores</h2></div>
+        <Divider class="nos-div" center="always" />
+        <div class="row row-full"><div class="col"><div class="wrap valores">
+          <IconBox icon="balance-scale">Igualdad</IconBox>
+          <IconBox icon="handshake" delay={500}>Colaboración</IconBox>
+          <IconBox icon="hands-helping" delay={1000}>Solidaridad</IconBox>
+          <IconBox icon="star" delay={1500}>Excelencia</IconBox>
+        </div></div></div>
+        <div class="row row-full"><div class="col"><div class="wrap valores">
+          <IconBox icon="search" delay={2000}>Orientación<br />al cliente</IconBox>
+          <IconBox icon="award" delay={2500} tight>Calidad</IconBox>
+          <IconBox icon="users" delay={3000} tight>Bienestar<br />organizacional</IconBox>
+        </div></div></div>
+
+        <div class="row row-full nos-aporte">
+          <div class="col nos-mesa" style="--w:31.127%;--wt:100%"><div class="wrap">
+            <div class="w img"><Image src={mesa} width={800} height={534} widths={[400, 800, 1024]} sizes="(max-width: 1024px) 100vw, 420px" alt="Equipo reunido alrededor de una mesa, visto desde arriba" quality={85} /></div>
+            <Shape icon="square-outline" class="nos-f3" anim="rotateInDownRight" />
+          </div></div>
+          <div class="col nos-cierre" style="--w:68.873%;--wt:100%"><div class="wrap wrap-mid">
+            <div class="w texto"><p>En <strong>Grupolisman Integrados</strong> estamos orgullosos de <strong>aportar</strong> al desarrollo y crecimiento personal y familiar de las personas con discapacidad, por eso apostamos por la formación y mejora de sus competencias laborales y humanas para su mejor inclusión laboral.</p><p>Contamos con un equipo de profesionales especializados, comprometido con la inserción laboral de personas con discapacidad en entornos inclusivos, equitativos, accesibles y de calidad.</p></div>
+          </div></div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,9 @@
+---
+// Decorative icon placed behind an image; size (--icono), color (--color), rotation (--giro) and position come from `class`.
+import Icon from './Icon.astro';
+interface Props { icon: 'circle' | 'square' | 'square-outline'; class: string; anim?: string; delay?: number; slow?: boolean }
+const { icon, class: cls, anim, delay, slow } = Astro.props;
+---
+<div class:list={['w w-abs forma', cls]} data-anim={anim} data-delay={delay} data-lento={slow ? '' : undefined} aria-hidden="true">
+  <span class="icono"><Icon name={icon} /></span>
+</div>

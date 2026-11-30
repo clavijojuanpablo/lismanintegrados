@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+interface Props { id: string; label: string; options: string[]; multiple?: boolean; required?: boolean }
+const { id, label, options, multiple, required } = Astro.props;
+---
+<div class="campo campo-50">
+  <label for={id}>{label}</label>
+  <div class="selector">
+    {!multiple && <div class="caret"><Icon name="caret-down" /></div>}
+    <select id={id} name={id} data-label={label.replace(/:$/, '')} multiple={multiple} size={multiple ? 5 : undefined} required={required}>
+      {options.map((o) => <option value={o}>{o}</option>)}
+    </select>
+  </div>
+</div>

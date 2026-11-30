@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import NavMenu from './NavMenu.astro';
+import logo from '../assets/logo-lisman-integrados.svg?url';
+import cert from '../assets/certificacion.jpg';
+---
+<header class="sec ini-cab">
+  <div class="row">
+    <div class="col ini-cab-logo" style="--w:15%;--wt:20%"><div class="wrap">
+      <div class="w img"><a href="/"><img src={logo} width="495" height="496" alt="Grupolisman Integrados, inicio" fetchpriority="high" /></a></div>
+    </div></div>
+    <div class="col ini-cab-cert" style="--w:28.622%;--wt:70%"><div class="wrap">
+      <div class="w img"><Image src={cert} alt="Comunidad de Madrid. Grupolisman Servicios Auxiliares Integrados S.L., Centro Especial de Empleo calificado nº 438/CM" quality={90} loading="eager" /></div>
+    </div></div>
+    <div class="col ini-cab-menu" style="--w:56.042%;--wt:10%"><div class="wrap">
+      <div class="w w-auto"><NavMenu id="menu-cabecera" /></div>
+    </div></div>
+  </div>
+</header>

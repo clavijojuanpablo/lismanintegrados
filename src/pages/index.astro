@@ -1,0 +1,108 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import HomeHeader from '../components/HomeHeader.astro';
+import Divider from '../components/Divider.astro';
+import Shape from '../components/Shape.astro';
+import CvForm from '../components/CvForm.astro';
+import socios from '../assets/socios-oficina.png';
+import borde from '../assets/borde-arco.png';
+import mujer from '../assets/mujer-celebrando.png';
+import personas from '../assets/servicio-personas.jpg';
+import empresas from '../assets/servicio-empresas.jpg';
+import escudo from '../assets/escudo-lisman.png';
+import fondo from '../assets/fondo-reunion.png';
+import premio from '../assets/premio-construyendo-futuro.png';
+import '../styles/home.css';
+
+const fondoCv = await getImage({ src: fondo, format: 'webp' });
+---
+
+<Base
+  title="Inicio"
+  description="Somos un Centro Especial de Empleo, una empresa de economía social que tiene como objetivo la inserción laboral de personas con discapacidad, en condiciones de igualdad y aportando recursos a su desarrollo personal y profesional."
+>
+  <HomeHeader slot="header" />
+
+  <section class="sec hero">
+    <div class="row">
+      <div class="col hero-texto" style="--w:46.736%;--wt:100%"><div class="wrap">
+        <div class="w hero-bien"><p>Bienvenidos a</p></div>
+        <div class="w hero-titulo"><h1>Grupolisman Integrados</h1></div>
+        <div class="w hero-lema"><p>«La&nbsp; única discapacidad de la vida en una mala actitud»</p></div>
+        <Divider class="hero-div" center="tablet" />
+        <div class="w texto"><p>Somos un Centro Especial de Empleo, una empresa de economía social que tiene como objetivo la inserción laboral de personas con discapacidad, en condiciones de igualdad y aportando recursos a su desarrollo personal y profesional.</p></div>
+        <div class="w"><a class="btn btn-pildora" href="#introduccion">Leer más</a></div>
+      </div></div>
+      <div class="col hero-imagen" style="--w:53.264%;--wt:100%"><div class="wrap">
+        <Shape icon="circle" class="hero-f1" anim="rotateInUpRight" delay={1000} slow />
+        <Shape icon="square" class="hero-f2" anim="bounceInRight" delay={2000} slow />
+        <Shape icon="square" class="hero-f3" anim="slideInLeft" delay={3000} slow />
+        <div class="w img hero-foto"><Image src={socios} alt="Dos profesionales consultan una tableta en la oficina" loading="eager" fetchpriority="high" quality={88} /></div>
+        <div class="w w-abs img hero-borde" data-anim="zoomInRight"><Image src={borde} alt="" quality={95} /></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="sec intro" id="introduccion">
+    <div class="row">
+      <div class="col intro-imagen" style="--w:47.5%;--wt:100%"><div class="wrap">
+        <Shape icon="square" class="intro-f" anim="rotateInUpRight" slow />
+        <div class="w img intro-foto"><Image src={mujer} width={800} height={800} widths={[400, 800, 1024]} sizes="(max-width: 800px) 100vw, 800px" quality={85} alt="Mujer celebrando frente a su portátil" /></div>
+      </div></div>
+      <div class="col intro-texto" style="--w:52.5%;--wt:100%"><div class="wrap wrap-mid">
+        <div class="w texto intro-t1"><p>En el mundo laboral es fundamental la inclusión de todas las personas. Es por eso que, en España, existen los <strong>Centros Especiales de Empleo</strong>, lugares donde se ofrece la oportunidad a personas con discapacidad de integrarse al mercado laboral, contribuyendo al desarrollo social y fomentando la igualdad de oportunidades y la autonomía.</p><p>Cada Centro Especial de Empleo se enfoca en personas con un determinado tipo de discapacidad y ofrece ciertos de empleos del sector productivo o de servicios.</p></div>
+        <div class="w texto"><p><strong>Si eres una persona con discapacidad </strong>puedes vincularte laboralmente a Grupolisman Integrados: te ofrecemos evaluación equitativa de tu currículum, ágil inserción laboral y formación de competencias específicas según el cargo a desempeñar.</p><p><strong>Si eres un empresario </strong>recuerda que, según el <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2013-12632" target="_blank" rel="noopener">RDL 1/2013, de 29 de noviembre</a><span class="punto">,</span> todas las empresas con 50 o más trabajadores fijos en su plantilla deben contar al menos con el 2% de personas con discapacidad (es decir, una por cada 50 trabajadores).</p><p>En Grupolisman Integrados podrás encontrar las personas con los perfiles que se ajusten a las necesidades de tu empresa. Además de cumplir la normativa y aportar al bienestar social, puedes acceder a <a href="https://www.inci.gov.co/blog/empleadores-tienen-beneficios-tributarios-para-generacion-de-empleo-poblacion-con-discapacidad#:~:text=Los%20empleadores%20que%20contraten%20personas,con%20discapacidad%2C%20mientras%20esta%20subsista." target="_blank" rel="noopener">beneficios</a> tributarios, créditos y preferencia en licitaciones y contrataciones.</p></div>
+        <div class="w intro-btn"><a class="btn btn-pildora" href="/nosotros/">Nosotros</a></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="sec serv">
+    <div class="row">
+      <div class="col"><div class="wrap">
+        <div class="w serv-titulo"><h2>Ser<span>vicios</span></h2></div>
+        <Divider class="serv-div" center="always" />
+        <div class="row row-full">
+          <div class="col serv-col" style="--w:50%"><div class="wrap">
+            <div class="w img"><a href="#curriculum" aria-label="Envíanos tu currículum"><Image class="encoge" src={personas} quality={88} alt="" /></a></div>
+            <div class="w texto"><p>Ofrecemos a las personas con discapacidad oportunidades y entornos laborales adaptados a sus necesidades, con programas de apoyo, formación y desarrollo profesional y humano personalizado. Si estás interesado en insertarte en el mercado laboral, <a href="#curriculum">envíanos tu currículum </a>a continuación<strong class="punto">.</strong> Estaremos deseando contar contigo.</p></div>
+          </div></div>
+          <div class="col serv-col" style="--w:50%"><div class="wrap">
+            <div class="w img"><a href="/contacto/" target="_blank" aria-label="Contactar con nosotros"><Image class="encoge" src={empresas} quality={88} alt="" /></a></div>
+            <div class="w texto"><p>Brindamos al empresariado la facilidad de incorporar a su plantilla aquellas personas con discapacidad que mejor se ajustan a sus requerimientos, realizando, a su vez, su capacitación y gestión administrativa. Si estás interesado en integrar a tu plantilla a personas con discapacidad, puedes <a href="/contacto/">contactar con nosotros</a> para conocer nuestra oferta y perfiles laborales disponibles, seguramente tenemos la persona que se adapte a tu proyecto.</p></div>
+          </div></div>
+        </div>
+        <div class="w img serv-escudo"><Image src={escudo} width={800} height={900} widths={[160, 300, 450]} sizes="150px" quality={90} alt="Escudo de Lisman" /></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="sec cv" id="curriculum" style={`background-image:url(${fondoCv.src})`}>
+    <div class="overlay"></div>
+    <div class="row">
+      <div class="col cv-info" style="--w:50%;--wt:100%"><div class="wrap wrap-mid">
+        <div class="w cv-titulo"><h2>Trabaja con nosotros</h2></div>
+        <Divider class="cv-div" center="tablet" />
+        <div class="w texto cv-texto"><p>En <strong>Grupolisman Integrados</strong> valoramos la diversidad y buscamos potenciar las habilidades y capacidades de cada individuo.</p><p>Podrán trabajar con&nbsp; nosotros todas aquellas personas que cumplan estos requisitos:</p><ul><li>Tener una discapacidad igual o superior al 33% y que haya sido reconocida por la Administración Pública.</li><li>Tener una edad mínima de 18 años.</li><li>Ser capaz de realizar las tareas propias del puesto de trabajo.</li><li>Tener disponibilidad para trabajar en los horarios establecidos.</li></ul><p><br />Por favor, déjanos aquí tu currículum. Nos pondremos en contacto contigo. Te garantizamos un proceso de selección justo, equitativo y no discriminatorio.&nbsp; &nbsp; &nbsp; &nbsp;&nbsp;</p></div>
+      </div></div>
+      <div class="col cv-caja" style="--w:50%;--wt:100%"><div class="wrap wrap-mid">
+        <Shape icon="square" class="cv-f" anim="rotateInUpLeft" delay={1000} slow />
+        <div class="w cv-form"><CvForm /></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="sec premio">
+    <div class="row">
+      <div class="col" style="--w:50%;--wt:100%"><div class="wrap">
+        <div class="w img premio-foto"><Image src={premio} width={800} widths={[400, 800, 1024]} sizes="(max-width: 800px) 100vw, 800px" quality={85} alt="Entrega del premio en el acto Construyendo Futuro" /></div>
+      </div></div>
+      <div class="col premio-caja" style="--w:50%;--wt:100%"><div class="wrap">
+        <div class="w premio-sup"><p>Inclusión y reconocimiento</p></div>
+        <div class="w premio-titulo"><h2>Integrados, reconocida por su compromiso con la inclusión laboral</h2></div>
+        <div class="w premio-texto"><p>El pasado <strong>23 de octubre de 2025</strong>, participamos en el acto <strong>“Construyendo Futuro”</strong>, organizado por <a href="https://adisli.org" target="_blank" rel="noopener">Adisli </a>para reconocer a empresas y organizaciones comprometidas con la <strong>inclusión laboral de personas con discapacidad intelectual o del desarrollo</strong>.</p><p>Durante el evento, <strong>Integrados</strong> recibió un <strong>premio especial</strong> por su gran labor en la promoción de entornos laborales diversos, accesibles y comprometidos con la igualdad de oportunidades.</p><p>Fue una jornada inspiradora que reunió a instituciones, empresas y profesionales que trabajan cada día por un futuro más inclusivo.</p><p><img class="emoji" src="/emoji/1f4f8.svg" width="16" height="16" alt="📸" /> Puedes ver algunas imágenes del evento en la galería de <a href="https://www.flickr.com/photos/adisli/albums/72177720329865723" target="_blank" rel="noopener" style="text-decoration:underline">Flickr</a></p></div>
+      </div></div>
+    </div>
+  </section>
+</Base>

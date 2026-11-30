@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import NavMenu from './NavMenu.astro';
+import SocialLinks from './SocialLinks.astro';
+import aceem from '../assets/logo-aceem.png';
+import { EMAIL } from '../data/site';
+const datos = [
+  { icon: 'phone-alt', text: '+34 682 33 00 00' },
+  { icon: 'envelope', text: EMAIL },
+  { icon: 'map-marker-alt', text: 'Av. de los Pirineos, 9, Local 2, 28703 Madrid, España' },
+];
+---
+<footer class="pie">
+  <div class="sec pie-sec">
+    <div class="row">
+      <div class="col" style="--w:33.333%;--wt:50%"><div class="wrap">
+        <div class="w pie-titulo" style="line-height:32px"><p>Grupolisman Integrados</p></div>
+        <div class="w pie-texto"><p>Centro Especial de Empleo con número de calificación 438 y domiciliado en Madrid, España. Pertenecemos a:</p></div>
+        <div class="w img pie-logo"><a href="https://www.aceem.org" target="_blank" rel="noopener"><Image src={aceem} alt="ACEEM" quality={95} /></a></div>
+      </div></div>
+      <div class="col pie-menu" style="--w:33.333%"><div class="wrap">
+        <div class="w pie-titulo pie-menu-titulo"><p>Menú</p></div>
+        <div class="w"><NavMenu id="menu-pie" label="Menú del pie" /></div>
+      </div></div>
+      <div class="col" style="--w:33.333%;--wt:50%"><div class="wrap">
+        <div class="w pie-titulo pie-contacto-titulo"><p>Contacto</p></div>
+        {datos.map((d) => (
+          <div class="w pie-dato">
+            <div><span class="icono"><Icon name={d.icon} /></span></div>
+            <div><h3>{d.text}</h3></div>
+          </div>
+        ))}
+        <div class="w pie-redes"><SocialLinks /></div>
+      </div></div>
+    </div>
+  </div>
+  <div class="sec pie-base">
+    <div class="row">
+      <div class="col" style="--w:50%"><div class="wrap wrap-mid"><div class="w">© Grupolisman Integrados 2024</div></div></div>
+      <div class="col" style="--w:50%"><div class="wrap wrap-mid"><div class="w"><p>Diseñado por <a href="http://www.somosconnection.com" target="_blank" rel="noopener">SOMOS CONNECTION</a></p></div></div></div>
+    </div>
+  </div>
+</footer>

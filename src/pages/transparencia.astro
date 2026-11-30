@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Divider from '../components/Divider.astro';
+import Shape from '../components/Shape.astro';
+import contenido from '../content-html/transparencia.html?raw';
+import '../styles/transparencia.css';
+
+// Newest first; the first one is highlighted.
+const cuentas = [
+  { year: 2026, href: '/wp-content/uploads/2026/09/Cuentas_Anuales_2026.pdf' },
+  { year: 2025, href: '/wp-content/uploads/2025/11/Cuentas_Anuales_2025.pdf' },
+  { year: 2024, href: '/wp-content/uploads/2025/04/CUENTAS-ANUALES.pdf' },
+];
+---
+
+<Base
+  title="Transparencia"
+  description="Uno de nuestros valores fundamentales es la transparencia. Información clave sobre el tratamiento de datos, políticas de privacidad, el uso de cookies y las cuentas anuales de Grupolisman Integrados."
+>
+  <section class="sec tra">
+    <div class="row">
+      <div class="col"><div class="wrap wrap-mid">
+        <Shape icon="square" class="tra-f tra-f1" anim="slideInLeft" delay={1000} slow />
+        <Shape icon="square" class="tra-f tra-f2" anim="bounceInRight" delay={1000} slow />
+        <Shape icon="square-outline" class="tra-f tra-f3" anim="bounceInRight" delay={1000} slow />
+        <Shape icon="circle" class="tra-f tra-f4" anim="rotateInUpRight" delay={1000} slow />
+        <Shape icon="square-outline" class="tra-f tra-f5" anim="rotateInUpRight" delay={1000} slow />
+        <div class="w titulo tra-titulo"><h1>TRANSPARENCIA, TRATAMIENTO DE DATOS Y POLÍTICA DE PRIVACIDAD</h1></div>
+        <Divider class="tra-div" center="tablet" />
+        <Fragment set:html={contenido} />
+        {cuentas.map((c, i) => (
+          <div class="w w-auto tra-btn"><a class:list={['btn', i === 0 && 'tra-actual']} href={c.href} target="_blank">DESCARGAR PDF {c.year}</a></div>
+        ))}
+      </div></div>
+    </div>
+  </section>
+</Base>

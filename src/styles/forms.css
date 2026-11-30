@@ -1,0 +1,35 @@
+.campos { display: flex; flex-wrap: wrap; margin: 0 -5px -17px; color: var(--texto); }
+.campo { display: flex; flex-wrap: wrap; align-items: center; width: 100%; padding-inline: 5px; margin-bottom: 17px; }
+.campo label {
+  font-family: var(--f-roboto);
+}
+.campo > label { color: var(--texto); cursor: pointer; }
+.campo :is(input:not([type='checkbox']), textarea) { flex-basis: 100%; max-width: 100%; }
+.campo :is(input:not([type='checkbox'], [type='file']), textarea, select) {
+  flex-grow: 1; width: 100%; max-width: 100%; min-height: 40px; padding: 5px 14px; vertical-align: middle;
+  border: 1px solid #69727d; border-radius: 3px; background: #fff; color: var(--texto);
+  font-family: var(--f-roboto); font-size: 15px; line-height: 1.4; transition: all .3s;
+}
+.campo textarea { display: block; overflow: auto; resize: vertical; }
+.campo :is(input, textarea)::placeholder { color: inherit; opacity: .6; }
+.campo :is(input:not([type='checkbox'], [type='file']), textarea, select):focus { outline: 0; border-color: #333; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .1); }
+.campo input[type='file'] { font-family: var(--f-roboto); background: #fff; color: var(--texto); }
+.campo input[type='file']::file-selector-button { font: inherit; appearance: button; }
+.campo input[type='checkbox'] { display: inline; padding: 0; }
+.campo-check > span { flex-basis: 100%; }
+.campo-check label { display: inline; cursor: pointer; }
+.campo-check a { color: var(--enlace); }
+.campo .selector { position: relative; display: flex; flex-basis: 100%; width: 100%; max-width: 100%; }
+.campo .selector select { display: block; appearance: none; font-size: 16px; line-height: 1.5; padding-inline-end: 20px; }
+.campo .selector > .caret { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 11px; pointer-events: none; }
+.campo .selector > .caret .ico { display: inline-block; width: .571em; height: 2em; font-size: 19px; line-height: 2; }
+.campo .selector > .caret .ico svg { top: .5em; }
+.campo-enviar { justify-content: flex-end; align-items: flex-end; }
+.campo-enviar .btn { font-size: 1rem; min-height: 40px; padding: 0 1rem; }
+.campo-enviar .btn-pildora { padding: 15px 37px; }
+.campo-enviar .btn[disabled] { opacity: .6; cursor: default; }
+.trampa { display: none !important; }
+.form-aviso { font: 400 16px/1.2 var(--f-roboto); margin: 10px 0; }
+.form-aviso[data-tipo='ok'] { color: #3f8f3f; }
+.form-aviso[data-tipo='error'] { color: #d9534f; }
+@media (min-width: 768px) { .campo-50 { width: 50%; } }

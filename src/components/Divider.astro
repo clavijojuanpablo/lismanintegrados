@@ -1,0 +1,7 @@
+---
+// `center`: 'always' | 'tablet' (≤1024px) | 'mobile' (≤767px). Width and spacing come from `class` via --dw / --dp / --dc.
+interface Props { class?: string; center?: 'always' | 'tablet' | 'mobile' }
+const { class: cls, center } = Astro.props;
+const suffix = { always: 'divisor-centro', tablet: 'divisor-centro-t', mobile: 'divisor-centro-m' };
+---
+<div class:list={['w', cls]}><div class:list={['divisor', center && suffix[center]]}><span></span></div></div>

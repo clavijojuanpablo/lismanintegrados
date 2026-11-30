@@ -1,0 +1,24 @@
+---
+// Grid of posts plus numbered pagination, used by /publicaciones/ and its pages.
+import { Image } from 'astro:assets';
+import { shortDate, type Post } from '../data/posts';
+interface Props { posts: Post[]; page: number; pages: number }
+const { posts, page, pages } = Astro.props;
+---
+<div class="lista">
+  {posts.map((p) => (
+    <article>
+      <a class="foto" href={`/${p.id}/`} target="_blank" tabindex="-1" aria-hidden="true"><div><Image src={p.data.image} widths={[420, 768, 1024]} sizes="(max-width: 767px) 100vw, (max-width: 1024px) 50vw, 420px" alt="" /></div></a>
+      <h3><a href={`/${p.id}/`} target="_blank">{p.data.title}</a></h3>
+      <div class="fecha">{shortDate(p.data.date)}</div>
+      <div class="extracto"><p set:html={p.data.excerpt} /></div>
+    </article>
+  ))}
+</div>
+<nav class="paginas" aria-label="Paginación">
+  {Array.from({ length: pages }, (_, i) => i + 1).map((n) =>
+    n === page
+      ? <span aria-current="page"><span class="sr-only">Página </span>{n}</span>
+      : <a href={n === 1 ? '/publicaciones/' : `/publicaciones/${n}/`}><span class="sr-only">Página </span>{n}</a>
+  )}
+</nav>

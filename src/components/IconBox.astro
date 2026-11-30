@@ -1,0 +1,11 @@
+---
+import Icon from './Icon.astro';
+interface Props { icon: string; delay?: number; tight?: boolean }
+const { icon, delay, tight } = Astro.props;
+---
+<div class:list={['w w-auto valor', tight && 'valor-junto']} data-anim="fadeInUp" data-delay={delay} data-sin-movil>
+  <div>
+    <div><span class="icono"><Icon name={icon} /></span></div>
+    <div><h3><slot /></h3></div>
+  </div>
+</div>

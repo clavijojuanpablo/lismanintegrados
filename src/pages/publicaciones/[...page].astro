@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Divider from '../../components/Divider.astro';
+import PostList from '../../components/PostList.astro';
+import amigos from '../../assets/sitios-amigos.png';
+import apadis from '../../assets/apadis.jpg';
+import { getPosts } from '../../data/posts';
+import '../../styles/publicaciones.css';
+
+export async function getStaticPaths() {
+  const PER_PAGE = 6;
+  const posts = await getPosts();
+  const pages = Math.ceil(posts.length / PER_PAGE);
+  return Array.from({ length: pages }, (_, i) => ({
+    params: { page: i ? String(i + 1) : undefined },
+    props: { posts: posts.slice(i * PER_PAGE, (i + 1) * PER_PAGE), page: i + 1, pages },
+  }));
+}
+const { posts, page, pages } = Astro.props;
+---
+
+<Base
+  title={page > 1 ? `Publicaciones - Página ${page} de ${pages}` : 'Publicaciones'}
+  description="En esta sección queremos compartirte contenidos de actualidad para que estés informado sobre noticias y eventos del sector: noticias, conferencias, publicaciones y eventos sobre el mundo laboral y la discapacidad."
+>
+  <section class="sec pub">
+    <div class="row"><div class="col"><div class="wrap wrap-mid">
+      <div class="w titulo pub-titulo"><h1>PUBLICACIONES Y BLOG</h1></div>
+      <Divider class="pub-div" center="tablet" />
+      <div class="w texto"><p>En esta sección queremos compartirte contenidos de actualidad para que estés informado sobre noticias y eventos del sector. Este es el espacio para noticias, conferencias, publicaciones, eventos y, en general, todo lo que sea relevante para el mundo laboral y la discapacidad.</p><p>Tendremos, además, un blog, en el cual te compartiremos periódicamente temas relacionados con nuestro objeto social y será un espacio abierto para dar voz a muchas personas y grupos. Tú puedes estar aquí.</p><p>Compartiremos aquí el enlace a otras páginas que consideramos pueden ser de tu interés.</p></div>
+      <div class="w pub-lista"><PostList posts={posts} page={page} pages={pages} /></div>
+    </div></div></div>
+  </section>
+
+  <section class="sec ami">
+    <div class="row">
+      <div class="col" style="--w:30.625%"><div class="wrap">
+        <div class="w img ami-foto"><Image src={amigos} alt="Dos hombres de negocios miran un teléfono" quality={85} /></div>
+      </div></div>
+      <div class="col" style="--w:69.375%"><div class="wrap">
+        <div class="w titulo pub-titulo"><h2>SITIOS AMIGOS</h2></div>
+        <Divider class="ami-div" center="tablet" />
+        <div class="w caja-imagen ami-caja"><div>
+          <figure><Image src={apadis} alt="Logotipo de Apadis" quality={90} /></figure>
+          <div class="contenido"><h3>Apadis</h3><p>Apadis es una entidad sin ánimo de lucro que desde 1981 se ha dedicado a mejorar la calidad de vida y el reconocimiento social de las personas con discapacidad intelectual en San Sebastián de los Reyes. Grupolisman Integrados colabora con Apadis, ofreciendo servicios complementarios para brindar un apoyo integral a las personas con discapacidad intelectual y a sus familias. Juntos, trabajan para promover la inclusión y el desarrollo integral en la comunidad.</p></div>
+        </div></div>
+      </div></div>
+    </div>
+  </section>
+</Base>

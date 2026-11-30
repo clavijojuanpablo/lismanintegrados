@@ -1,0 +1,9 @@
+---
+import Icon from './Icon.astro';
+import { SOCIAL } from '../data/site';
+---
+<div class="redes">
+  {SOCIAL.map((s) => (
+    <a href={s.href} target="_blank" rel="noopener"><span class="sr-only">{s.label}</span><Icon name={s.icon} /></a>
+  ))}
+</div>

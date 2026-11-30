@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Divider from '../components/Divider.astro';
+import IconBox from '../components/IconBox.astro';
+import Waves from '../components/Waves.astro';
+import mujer from '../assets/rse-mujer.jpg';
+import marco from '../assets/rse-marco.jpg';
+import '../styles/rse.css';
+---
+
+<Base
+  title="RSE"
+  description="Grupolisman Integrados es una empresa de economía social y solidaria que tiene como objetivo la inserción laboral de personas con discapacidad en el mercado ordinario de trabajo."
+>
+  <Waves top={100} />
+  <section class="sec rse">
+    <div class="row">
+      <div class="col" style="--w:53.402%;--wt:100%"><div class="wrap">
+        <div class="w titulo rse-titulo"><h1>RESPONSABILIDAD SOCIAL EMPRESARIAL</h1></div>
+        <Divider class="rse-div" center="tablet" />
+        <div class="w texto">
+          <p><strong>Grupolisman Integrados</strong> es una empresa de economía social y solidaria que tiene como objetivo la inserción laboral de personas con discapacidad en el mercado ordinario de trabajo. Nuestra labor es fundamental para conseguir el cumplimiento de los derechos de las personas con discapacidad.</p>
+          <p>Dentro de nuestros objetivos de Responsabilidad Social Empresarial se encuentran:</p>
+          <ul>
+            <li>La inserción laboral de personas con discapacidad.</li>
+            <li>La igualdad de oportunidades.</li>
+            <li>El respeto de los derechos humanos de todas las personas.</li>
+            <li>La sensibilización de la población general con respecto a las personas con discapacidad.</li>
+            <li>La formación y capacitación en competencias específicas de empleo y desarrollo humano.</li>
+            <li>La inclusión social de las personas con discapacidad.</li>
+            <li>El apoyo a las familias de las personas con discapacidad.</li>
+            <li>El aporte al sector productivo de personas altamente comprometidas.</li>
+            <li>El tránsito de las personas con discapacidad hacia la empresa ordinaria.</li>
+          </ul>
+        </div>
+      </div></div>
+      <div class="col rse-imagen" style="--w:46.598%;--wt:100%"><div class="wrap">
+        <div class="w img rse-foto" data-anim="fadeInUp"><Image src={mujer} alt="Mujer con una prótesis en la pierna usa un portátil en el sofá" quality={85} loading="eager" /></div>
+        <div class="w w-abs img rse-marco" data-anim="fadeInRight" data-delay="1000"><div><Image src={marco} alt="" loading="eager" /></div></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="sec rse2">
+    <div class="row">
+      <div class="col"><div class="wrap">
+        <div class="w texto"><p>La RESPONSABILIDAD SOCIAL EMPRESARIAL se define como toda acción empresarial desarrollada bajo los principios de ética y de compromiso social que persigue tener un impacto positivo en la sociedad. Este concepto es de carácter pluridimensional y afecta a diferentes ámbitos de la gerencia de una empresa:</p></div>
+        <div class="row row-full rse-ambitos"><div class="col"><div class="wrap valores">
+          <IconBox icon="hands">Derechos<br />humanos</IconBox>
+          <IconBox icon="heartbeat" delay={500}>Salud</IconBox>
+          <IconBox icon="balance-scale-right" delay={1000}>Lucha contra<br />el fraude y<br />la corrupción</IconBox>
+          <IconBox icon="people-carry" delay={1500}>Empleo</IconBox>
+          <IconBox icon="globe-americas" delay={2000} tight>Cuestiones<br />medioambientales</IconBox>
+          <IconBox icon="chart-line" delay={2500} tight>Intereses de<br />consumidores</IconBox>
+        </div></div></div>
+        <div class="w texto">
+          <p><strong>Compromisos de RSE que marcan nuestras señas de identidad: </strong></p>
+          <ul>
+            <li>Cumplimiento de los requerimientos de nuestros clientes y aquellos que nos sean aplicables.</li>
+            <li>Protección del medio ambiente incluyendo la prevención de la contaminación mediante la aplicación de criterios de eficiencia en consumos de recursos naturales, vertidos, emisiones y generación de residuos por el desarrollo de nuestras actividades, así como otros impactos que nuestra actividad pudiera producir sobre el medio ambiente en la medida que sea técnica y económicamente viable.</li>
+            <li>Proporcionar condiciones de trabajo seguras y saludables para la prevención de lesiones y deterioro de la salud de nuestros trabajadores.</li>
+            <li>Establecer canales de comunicación y participación adecuados con todos los trabajadores o través de sus representantes.</li>
+            <li>Compromiso de mejora continua del Sistema de Gestión para conseguir la mejora de nuestro desempeño ambiental, nuestros procesos de gestión de calidad y la gestión de la seguridad y salud de nuestros trabajadores. considerando estas pautas, esta dirección reitera su más firme compromiso.</li>
+          </ul>
+        </div>
+      </div></div>
+    </div>
+  </section>
+</Base>

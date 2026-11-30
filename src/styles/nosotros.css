@@ -1,0 +1,47 @@
+.nos { padding: 100px 50px 50px; }
+.nos-titulo h1, .nos-valores h2 { font: inherit; margin: 0 0 14.4px; }
+.nos-div { --dw: 260px; --dmt: -20px; }
+.nos .texto { color: var(--gris); }
+/* The paragraph runs 65px over the photo column, as in the original. */
+.nos-intro p { margin-right: -65px; }
+.nos-intro.nos-intro { margin-bottom: 55.6px; }
+.nos-caja { --fig: 25%; --fig-gap: 16px; }
+.nos-caja img { border-radius: 10px; }
+.nos-caja p { font: 400 18px/1.5 var(--f-open); }
+.nos-vision { margin-top: 60px; }
+.nos-imagen .wrap { justify-content: flex-end; }
+.nos-foto { margin-top: -65px; z-index: 10; text-align: right; }
+.nos-foto img { width: 85%; border-radius: 25px; }
+.nos-f1 { --icono: 300px; top: -91px; right: -40.8px; z-index: 2; }
+.nos-f2 { --icono: 300px; top: 57%; left: 57px; z-index: 2; }
+.nos-valores { padding-top: 75px; line-height: 1.5; text-align: center; }
+.nos-aporte { margin-top: 75px; margin-bottom: 50px; }
+.nos-mesa .img { z-index: 10; }
+.nos-mesa img { width: 100%; border-radius: 25px; }
+.nos-f3 { --icono: 126px; --giro: 53deg; bottom: -16px; left: -29px; z-index: 0; }
+.nos-cierre .wrap { padding: 0 25px 25px; }
+.nos-cierre .texto { margin: 50px 0; }
+.nos-cierre .texto p:last-child { margin-bottom: 0; }
+@media (max-width: 1024px) {
+  .nos-titulo { text-align: center; }
+  .nos-imagen .wrap { margin-top: 75px; padding: 0; }
+  .nos-foto { margin-top: 0; text-align: center; }
+  .nos-foto img { width: 51%; }
+  .nos-f1 { --icono: 120px; top: -24px; right: 123.1px; }
+  .nos-f2 { --icono: 120px; left: 117px; }
+  .nos-mesa .wrap, .nos-cierre .wrap { padding: 0; }
+  .nos-cierre .texto { margin: 25px 0 0; }
+  .nos-cierre .texto p:last-child { margin-bottom: 14.4px; }
+  .nos-f3 { bottom: 6px; }
+}
+@media (max-width: 767px) {
+  .nos { padding: 25px 15px; }
+  .nos-wrap, .nos-texto .wrap { padding: 0; }
+  .nos-titulo { line-height: 1.3em; }
+  .nos-intro p { margin-right: 0; }
+  .nos-intro.nos-intro { margin-bottom: 20px; }
+  .nos-intro, .nos-cierre .texto { text-align: center; }
+  .nos-caja { --fig: 20%; padding: 0 25px; }
+  .nos-vision { margin-top: 25px; }
+  .nos-aporte { margin-top: 50px; margin-bottom: 25px; }
+}

@@ -1,0 +1,34 @@
+---
+// Plain list of posts (category, author and date archives), with the look of the original theme.
+import { Image } from 'astro:assets';
+import type { Post } from '../data/posts';
+interface Props { label: string; name: string; posts: Post[]; prev?: string; next?: string }
+const { label, name, posts, prev, next } = Astro.props;
+---
+<div class="archivo">
+  <h1>{label}: <span>{name}</span></h1>
+  <div>
+    {posts.map((p) => (
+      <article>
+        <h2><a href={`/${p.id}/`}>{p.data.title}</a></h2><a href={`/${p.id}/`} tabindex="-1" aria-hidden="true"><Image src={p.data.image} width={Math.min(800, p.data.image.width)} widths={[400, 800, 1140]} sizes="(max-width: 1140px) 100vw, 1140px" alt="" /></a><p set:html={p.data.excerpt} />
+      </article>
+    ))}
+  </div>
+  {(prev || next) && (
+    <nav aria-label="Paginación">
+      <div>{prev && <a href={prev}>← Anterior</a>}</div>
+      <div>{next && <a href={next}>Siguiente →</a>}</div>
+    </nav>
+  )}
+</div>
+<style>
+  .archivo { width: 100%; margin-inline: auto; }
+  img { width: 100%; max-height: 500px; object-fit: cover; }
+  nav { display: flex; justify-content: space-between; margin: 20px auto; }
+  @media (max-width: 991px) { img { max-height: 400px; } }
+  @media (max-width: 575px) { .archivo { padding-inline: 10px; } img { max-height: 300px; } }
+  @media (min-width: 576px) { .archivo { max-width: 500px; } }
+  @media (min-width: 768px) { .archivo { max-width: 600px; } }
+  @media (min-width: 992px) { .archivo { max-width: 800px; } }
+  @media (min-width: 1200px) { .archivo { max-width: 1140px; } }
+</style>

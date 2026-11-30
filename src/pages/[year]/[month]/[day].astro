@@ -1,0 +1,23 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Archive from '../../../components/Archive.astro';
+import { getPosts, longDate, shortDate, type Post } from '../../../data/posts';
+
+export async function getStaticPaths() {
+  const byDay = new Map<string, Post[]>();
+  for (const p of await getPosts()) {
+    const day = p.data.date.slice(0, 10);
+    byDay.set(day, [...(byDay.get(day) ?? []), p]);
+  }
+  return [...byDay].map(([key, posts]) => {
+    const [year, month, day] = key.split('-');
+    return { params: { year, month, day }, props: { posts } };
+  });
+}
+const { posts } = Astro.props;
+const { date } = posts[0].data;
+---
+
+<Base title={shortDate(date)} noindex>
+  <Archive label="Día" name={longDate(date)} posts={posts} />
+</Base>

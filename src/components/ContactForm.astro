@@ -1,0 +1,20 @@
+---
+import '../styles/forms.css';
+import { EMAIL } from '../data/site';
+const phone = '[0-9\(\)#&+*\-=.\s]+';
+---
+<form data-form data-endpoint={import.meta.env.PUBLIC_CONTACT_ENDPOINT} data-email={EMAIL} data-subject="Contacto desde la web" method="post" aria-label="Contacto">
+  <div class="campos">
+    <div class="campo campo-50"><input size="1" type="text" name="nombre" data-label="Nombre" placeholder="Nombre" aria-label="Nombre" autocomplete="name" required /></div>
+    <div class="campo campo-50"><input size="1" type="email" name="email" data-label="Email" placeholder="Email" aria-label="Email" autocomplete="email" required /></div>
+    <div class="campo"><input size="1" type="tel" name="telefono" data-label="Teléfono" placeholder="Número de teléfono" aria-label="Número de teléfono" autocomplete="tel" pattern={phone} title="Solo números y signos de teléfono (#, -, *, etc.)." /></div>
+    <div class="campo"><textarea name="comentario" data-label="Comentario" rows="4" placeholder="Comentario" aria-label="Comentario"></textarea></div>
+    <div class="campo campo-check"><span><input type="checkbox" id="privacidad" name="privacidad" required /> <label for="privacidad">Acepto la <a href="/transparencia/" target="_blank">política de privacidad</a></label></span></div>
+    <input class="trampa" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <div class="campo campo-enviar"><button class="btn" type="submit">Enviar</button></div>
+  </div>
+  <p class="form-aviso" role="status" hidden></p>
+</form>
+<script>
+  import '../scripts/forms';
+</script>
