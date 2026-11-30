@@ -10,7 +10,7 @@
 .art-volver h3 { font: 600 28px/1.2 var(--f-roboto); color: var(--azul); margin-bottom: 9px; }
 .art-volver h3 a { color: inherit; }
 
-.art-datos { display: flex; flex-wrap: wrap; justify-content: center; padding: 0; list-style: none; }
+.art-datos { display: flex; flex-wrap: wrap; justify-content: center; width: calc(100% + 16px); margin: 0 -8px; padding: 0; list-style: none; }
 .art-datos li, .art-datos a { display: flex; align-items: center; }
 .art-datos li { margin: 0 8px; font-family: var(--f-roboto); }
 .art-datos span { display: flex; width: 14px; font-size: 14px; color: var(--rosa); }
@@ -68,7 +68,8 @@
   .art-actual .art-titulo h1 { font-size: 40px; }
 }
 @media (max-width: 767px) {
-  .art-volver { display: block; text-align: center; }
+  .art-volver { display: block; text-align: left; }
+  .art-primero .art-volver { text-align: center; }
   .art-volver > div:first-child { display: block; margin: 0 auto 12px; }
 
   .art-actual, .art-mayo, .art-junio { padding: 15px; }
@@ -79,7 +80,7 @@
   .art-primero .art-titulo h1 { font-size: 30px; }
 
   :is(.art-actual, .art-mayo, .art-junio) .art-volver { display: flex; text-align: left; }
-  :is(.art-actual, .art-mayo, .art-junio) .art-volver > div:first-child { display: inline-flex; margin: 0 12px 0 0; }
+  :is(.art-actual, .art-mayo, .art-junio) .art-volver > div:first-child { margin: 0 12px 0 0; }
   .art-actual .art-volver.art-volver > div:first-child { margin-right: 10px; }
   .art-mayo .art-volver.art-volver > div:first-child { margin-right: 15px; }
   .art-primero .art-volver > div:first-child { margin-bottom: 0; }
@@ -93,3 +94,8 @@
   .art-primero .art-volver h3 { font-size: 18px; }
   .art-primero .art-nav { margin-top: 25px; }
 }
+
+/* Links without an inline color keep the theme's default. */
+.art-cuerpo a { color: #c36; }
+.art-cuerpo a:hover { color: #336; }
+.art-cuerpo .post-split { margin-top: 34.4px; }

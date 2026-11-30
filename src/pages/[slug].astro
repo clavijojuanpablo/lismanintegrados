@@ -32,7 +32,7 @@ const { Content } = await render(post);
       <div class:list={['w art-titulo', hideTitle && 'sr-only']}><h1>{title}</h1></div>
       <Divider class="art-div" center="always" />
       <div class="row row-full"><div class="col"><div class="wrap">
-        <div class="w img art-foto"><Image src={image} widths={[400, 850, 1280]} sizes="(max-width: 900px) 100vw, 850px" quality={85} alt="" loading="eager" /></div>
+        <div class="w img art-foto"><Image src={image} widths={[480, 1024]} sizes="(max-width: 900px) 100vw, 850px" quality={85} alt="" loading="eager" /></div>
         <Shape icon="circle" class="art-f1" anim="rotateInUpRight" delay={500} slow />
         <Shape icon="square" class="art-f2" anim="bounceInRight" delay={500} slow />
         <Shape icon="square" class="art-f3" anim="slideInLeft" delay={500} slow />

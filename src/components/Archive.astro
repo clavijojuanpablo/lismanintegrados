@@ -17,7 +17,7 @@ const { label, name, posts, prev, next } = Astro.props;
   {(prev || next) && (
     <nav aria-label="Paginación">
       <div>{prev && <a href={prev}>← Anterior</a>}</div>
-      <div>{next && <a href={next}>Siguiente →</a>}</div>
+      <div>{next && <a href={next}>Siguiente <span>→</span></a>}</div>
     </nav>
   )}
 </div>
@@ -26,7 +26,7 @@ const { label, name, posts, prev, next } = Astro.props;
   img { width: 100%; max-height: 500px; object-fit: cover; }
   nav { display: flex; justify-content: space-between; margin: 20px auto; }
   @media (max-width: 991px) { img { max-height: 400px; } }
-  @media (max-width: 575px) { .archivo { padding-inline: 10px; } img { max-height: 300px; } }
+  @media (max-width: 575px) { .archivo, h1 { padding-inline: 10px; } img { max-height: 300px; } }
   @media (min-width: 576px) { .archivo { max-width: 500px; } }
   @media (min-width: 768px) { .archivo { max-width: 600px; } }
   @media (min-width: 992px) { .archivo { max-width: 800px; } }
