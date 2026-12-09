@@ -10,6 +10,7 @@
 .tra-f4 { --color: var(--azul-suave); top: 90%; right: -111px; }
 .tra-f5 { --color: var(--rosa-suave); top: 66%; left: -131px; }
 .tra-btn { margin-right: 25px; }
+.tra-org.tra-org { position: relative; z-index: 1; margin: 10px 0 40px; }
 .tra-btn .btn { padding: 15px 25px; border-radius: 20px; background: #808080; }
 .tra-btn .tra-actual { background: var(--magenta); }
 @media (max-width: 1024px) {

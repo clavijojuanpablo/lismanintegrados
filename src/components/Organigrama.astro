@@ -1,0 +1,54 @@
+---
+// Organization chart: Gerencia on top, two branches (Unidad de Apoyo and Recursos Humanos) that coordinate.
+import Icon from './Icon.astro';
+import '../styles/organigrama.css';
+import { GERENCIA, UNIDAD_APOYO, RECURSOS_HUMANOS } from '../data/organigrama';
+
+const initials = (name: string) =>
+  name
+    .split(' ')
+    .slice(0, 2)
+    .map((p) => p[0])
+    .join('');
+const branches = [
+  { cls: 'org-rama-apoyo', areas: UNIDAD_APOYO },
+  { cls: 'org-rama-rrhh', areas: RECURSOS_HUMANOS },
+];
+let delay = 0;
+const next = () => (delay += 120);
+const kind = (i: number) => (i === 0 ? 'org-area' : 'org-equipo');
+---
+<figure class="org" aria-label="Organigrama de Grupolisman Integrados">
+  <div class="org-top">
+    <div class="org-card org-gerencia" data-anim="fadeInUp">
+      <span class="org-ico"><Icon name={GERENCIA.icon} /></span>
+      <div>
+        <h3>{GERENCIA.title}</h3>
+        <p>{GERENCIA.people![0]}</p>
+      </div>
+    </div>
+  </div>
+  <div class="org-ramas">
+    {branches.map((b) => (
+      <div class:list={['org-rama', b.cls]}>
+        {b.areas.map((a, i) => (
+          <div class:list={['org-card', kind(i)]} data-anim="fadeInUp" data-delay={next()}>
+            <div class="org-cab">
+              <span class="org-ico"><Icon name={a.icon} /></span>
+              <h3>{a.title}</h3>
+            </div>
+            {a.people && (
+              <ul>
+                {a.people.map((p) => (
+                  <li><span class="org-ini" aria-hidden="true">{initials(p)}</span>{p}</li>
+                ))}
+              </ul>
+            )}
+            {a.note && <p class="org-nota">{a.note}</p>}
+          </div>
+        ))}
+      </div>
+    ))}
+    <span class="org-coord" aria-hidden="true"></span>
+  </div>
+</figure>
