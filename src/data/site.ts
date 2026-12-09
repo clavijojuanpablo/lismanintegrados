@@ -1,4 +1,4 @@
-export const SITE_NAME = 'Grupo Lisman Integrados';
+export const SITE_NAME = 'Grupolisman Integrados';
 export const EMAIL = 'info@grupolismanintegrados.com';
 
 export const NAV = [
@@ -6,6 +6,7 @@ export const NAV = [
   { href: '/nosotros/', label: '¿Quiénes somos?' },
   { href: '/rse/', label: 'RSE' },
   { href: '/transparencia/', label: 'Transparencia' },
+  { href: '/transparencia-e-informacion-organizativa/', label: 'Transparencia e información organizativa' },
   { href: '/publicaciones/', label: 'Publicaciones' },
   { href: '/contacto/', label: 'Contacto' },
 ];

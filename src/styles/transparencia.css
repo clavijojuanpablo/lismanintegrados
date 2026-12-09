@@ -25,3 +25,4 @@
   .tra-f.tra-f { display: none; }
   .tra-btn.tra-btn:not(:has(.tra-actual)) { margin: 20px 0 0; }
 }
+.tra-unap { margin-top: 40px; }
