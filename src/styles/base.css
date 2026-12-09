@@ -164,7 +164,6 @@ button, input, select, textarea { font-family: inherit; font-size: 1rem; line-he
 .menu .menu-principal .sub a { padding: 13px 20px; font-weight: 500; }
 .menu-principal .sub a::after { display: none; }
 .menu .menu-principal .sub a:is(:hover, :focus) { background: var(--azul); color: #fff; }
-.menu-movil .movil-sub { padding-left: 40px; }
 @media (max-width: 1024px) { .menu-principal { display: none; } }
 @media (min-width: 1025px) { .menu-boton, .menu-movil { display: none; } }
 

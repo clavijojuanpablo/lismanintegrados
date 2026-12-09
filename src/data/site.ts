@@ -8,9 +8,13 @@ export const NAV: NavItem[] = [
   { href: '/nosotros/', label: '¿Quiénes somos?' },
   { href: '/rse/', label: 'RSE' },
   {
-    href: '/transparencia/',
+    // Groups both transparency pages; the parent link opens the first one.
+    href: '/transparencia-e-informacion-organizativa/',
     label: 'Transparencia',
-    children: [{ href: '/transparencia-e-informacion-organizativa/', label: 'Transparencia e información organizativa' }],
+    children: [
+      { href: '/transparencia-e-informacion-organizativa/', label: 'Información organizativa' },
+      { href: '/transparencia/', label: 'Protección de datos y privacidad' },
+    ],
   },
   { href: '/publicaciones/', label: 'Publicaciones' },
   { href: '/contacto/', label: 'Contacto' },
