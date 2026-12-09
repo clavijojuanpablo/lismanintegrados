@@ -6,14 +6,14 @@
 .art-volver > div:last-child { flex-grow: 1; }
 .art-volver .icono { --icono: 30px; color: var(--azul); }
 .art-volver .icono:is(:hover, :focus) { transform: scale(1.1); }
-.art-volver:hover .icono { color: var(--rosa); }
+.art-volver:hover .icono { color: var(--rosa-fuerte); }
 .art-volver h3 { font: 600 28px/1.2 var(--f-roboto); color: var(--azul); margin-bottom: 9px; }
 .art-volver h3 a { color: inherit; }
 
 .art-datos { display: flex; flex-wrap: wrap; justify-content: center; width: calc(100% + 16px); margin: 0 -8px; padding: 0; list-style: none; }
 .art-datos li, .art-datos a { display: flex; align-items: center; }
 .art-datos li { margin: 0 8px; font-family: var(--f-roboto); }
-.art-datos span { display: flex; width: 14px; font-size: 14px; color: var(--rosa); }
+.art-datos span { display: flex; width: 14px; font-size: 14px; color: var(--rosa-fuerte); }
 .art-datos .ico { flex: none; width: 17.5px; }
 .art-datos .ico svg { left: 0; transform: none; }
 .art-datos time { align-self: center; padding-inline-start: 5px; color: var(--gris); }

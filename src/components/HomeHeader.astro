@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import NavMenu from './NavMenu.astro';
 import logo from '../assets/logo-lisman-integrados.svg?url';
-import cert from '../assets/certificacion.jpg';
+import cert from '../assets/certificacion-cee.png';
 ---
 <header class="sec ini-cab">
   <div class="row">
@@ -10,7 +10,7 @@ import cert from '../assets/certificacion.jpg';
       <div class="w img"><a href="/"><img src={logo} width="495" height="496" alt="Grupolisman Integrados, inicio" fetchpriority="high" /></a></div>
     </div></div>
     <div class="col ini-cab-cert" style="--w:28.622%;--wt:70%"><div class="wrap">
-      <div class="w img"><Image src={cert} alt="Comunidad de Madrid. Grupolisman Servicios Auxiliares Integrados S.L., Centro Especial de Empleo calificado nº 438/CM" quality={90} loading="eager" /></div>
+      <div class="w img"><Image src={cert} alt="Comunidad de Madrid. Centro Especial de Empleo Grupolisman Integrados, Nº438 CM" widths={[320, 640, 977]} sizes="(max-width: 767px) 319px, 280px" quality={90} loading="eager" /></div>
     </div></div>
     <div class="col ini-cab-menu" style="--w:56.042%;--wt:10%"><div class="wrap">
       <div class="w w-auto"><NavMenu id="menu-cabecera" /></div>

@@ -1,5 +1,8 @@
-// Sends forms to the configured endpoint (data-endpoint). Without one, it opens the visitor's mail app with the data.
-const MAX_FILE = 25 * 1024 * 1024;
+// Sends the forms through FormSubmit (formsubmit.co), which emails them to data-email with the CV attached.
+// A normal POST (not fetch) is required for attachments; FormSubmit then redirects back with ?enviado=1.
+// data-endpoint overrides the destination (e.g. the FormSubmit alias that hides the address).
+const MAX_FILE = 10 * 1024 * 1024; // FormSubmit limit
+const SENT = 'enviado';
 
 for (const form of document.querySelectorAll<HTMLFormElement>('form[data-form]')) {
   const notice = form.querySelector<HTMLElement>('.form-aviso')!;
@@ -9,44 +12,60 @@ for (const form of document.querySelectorAll<HTMLFormElement>('form[data-form]')
     notice.hidden = false;
   };
 
-  form.addEventListener('submit', async (event) => {
+  const params = new URLSearchParams(location.search);
+  if (params.get(SENT) === form.id) {
+    say('ok', 'Tu mensaje se ha enviado correctamente. Te responderemos lo antes posible.');
+    form.scrollIntoView({ block: 'center' });
+    params.delete(SENT);
+    history.replaceState(null, '', location.pathname + (params.size ? `?${params}` : '') + location.hash);
+  }
+
+  form.addEventListener('submit', (event) => {
     event.preventDefault();
-    const data = new FormData(form);
-    if (data.get('web')) return; // honeypot
-    data.delete('web');
+    const trap = form.querySelector<HTMLInputElement>('[name="web"]');
+    if (trap?.value) return; // honeypot
 
-    const file = data.get('cv');
-    if (file instanceof File && file.size > MAX_FILE) {
-      say('error', 'El archivo supera el tamaño máximo permitido (25 MB).');
+    const file = form.querySelector<HTMLInputElement>('input[type="file"]')?.files?.[0];
+    if (file && file.size > MAX_FILE) {
+      say('error', 'El archivo supera el tamaño máximo permitido (10 MB).');
       return;
     }
 
-    const { endpoint, email, subject } = form.dataset;
-    if (!endpoint) {
-      const lines: string[] = [];
-      for (const name of new Set(data.keys())) {
-        if (name === 'privacidad') continue;
-        const values = data.getAll(name).map((v) => (v instanceof File ? v.name : v)).filter(Boolean);
-        const label = form.querySelector<HTMLElement>(`[name="${name}"]`)?.dataset.label ?? name;
-        if (values.length) lines.push(`${label}: ${values.join(', ')}`);
-      }
-      if (file instanceof File && file.name) lines.push('', '(Recuerda adjuntar tu CV a este correo antes de enviarlo)');
-      location.href = `mailto:${email}?subject=${encodeURIComponent(subject ?? '')}&body=${encodeURIComponent(lines.join('\n'))}`;
-      say('ok', 'Se ha abierto tu programa de correo con los datos. Envía el mensaje para terminar.');
-      return;
+    const { endpoint, email, subject = 'Formulario de la web' } = form.dataset;
+    const back = new URL(location.href);
+    back.search = '';
+    back.searchParams.set(SENT, form.id);
+    back.hash = '';
+    const hidden: Record<string, string> = {
+      _subject: subject,
+      _template: 'table',
+      _captcha: 'false',
+      _next: back.href,
+    };
+    for (const [name, value] of Object.entries(hidden)) {
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = name;
+      input.value = value;
+      form.append(input);
+    }
+    // Readable field names in the email; "email" keeps its name so FormSubmit sets Reply-To.
+    for (const field of form.querySelectorAll<HTMLInputElement>('[name][data-label]')) {
+      if (field.name !== 'email') field.name = field.dataset.label!;
+    }
+    for (const name of ['web', 'privacidad']) {
+      const field = form.querySelector<HTMLInputElement>(`[name="${name}"]`);
+      if (field) field.disabled = true;
     }
 
-    const button = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
-    button.disabled = true;
-    try {
-      const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-      if (!res.ok) throw new Error(String(res.status));
-      form.reset();
-      say('ok', 'Tu mensaje se ha enviado correctamente.');
-    } catch {
-      say('error', 'Ha ocurrido un error al enviar el formulario. Inténtalo de nuevo o escríbenos por correo.');
-    } finally {
-      button.disabled = false;
-    }
+    form.querySelector<HTMLButtonElement>('[type="submit"]')!.disabled = true;
+    form.action = endpoint || `https://formsubmit.co/${email}`;
+    form.method = 'post';
+    form.submit();
   });
 }
+
+// Coming back from the history cache would leave the renamed fields: start clean.
+addEventListener('pageshow', (event) => {
+  if (event.persisted) location.reload();
+});

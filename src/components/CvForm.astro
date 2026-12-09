@@ -4,7 +4,7 @@ import Select from './Select.astro';
 import { EMAIL } from '../data/site';
 const phone = '[0-9\(\)#&+*\-=.\s]+';
 ---
-<form data-form data-endpoint={import.meta.env.PUBLIC_CV_ENDPOINT} data-email={EMAIL} data-subject="Trabaja con nosotros" method="post" enctype="multipart/form-data" aria-label="Trabaja con nosotros">
+<form id="form-cv" data-form data-endpoint={import.meta.env.PUBLIC_CV_ENDPOINT} data-email={EMAIL} data-subject="Trabaja con nosotros" method="post" enctype="multipart/form-data" aria-label="Trabaja con nosotros">
   <div class="campos">
     <div class="campo campo-50"><input size="1" type="text" name="nombre" data-label="Nombre" placeholder="Nombre" aria-label="Nombre" autocomplete="name" required /></div>
     <div class="campo campo-50"><input size="1" type="tel" name="telefono" data-label="Teléfono" placeholder="Número de teléfono" aria-label="Número de teléfono" autocomplete="tel" pattern={phone} title="Solo números y signos de teléfono (#, -, *, etc.)." required /></div>

@@ -4,34 +4,28 @@ import { NAV } from '../data/site';
 interface Props {
   id: string;
   label?: string;
-  /** Show sub-items as normal entries (footer). */
-  flat?: boolean;
 }
-const { id, label = 'Menú principal', flat = false } = Astro.props;
+const { id, label = 'Menú principal' } = Astro.props;
 const path = Astro.url.pathname;
 const current = (href: string) =>
   path === href || (href === '/publicaciones/' && /^\/publicaciones\/\d+\/$/.test(path)) ? 'page' : undefined;
-// Flat lists (footer, mobile): a parent with children is replaced by them.
+// Mobile list: a parent with children is replaced by them.
 const flatNav = NAV.flatMap((i) => i.children ?? [i]);
 ---
 <nav class="menu" aria-label={label}>
   <div class="menu-principal">
-    {flat ? (
-      <ul>{flatNav.map((i) => <li><a href={i.href} aria-current={current(i.href)}>{i.label}</a></li>)}</ul>
-    ) : (
-      <ul>
-        {NAV.map((i) => (
-          <li class:list={[i.children && 'con-sub']}>
-            <a href={i.href} aria-current={i.children ? undefined : current(i.href)} class:list={[i.children?.some((c) => current(c.href)) && 'ancestro']}>
-              {i.label}{i.children && <span class="sub-flecha"><Icon name="caret-down" /></span>}
-            </a>
-            {i.children && (
-              <ul class="sub">{i.children.map((c) => <li><a href={c.href} aria-current={current(c.href)}>{c.label}</a></li>)}</ul>
-            )}
-          </li>
-        ))}
-      </ul>
-    )}
+    <ul>
+      {NAV.map((i) => (
+        <li class:list={[i.children && 'con-sub']}>
+          <a href={i.href} aria-current={i.children ? undefined : current(i.href)} class:list={[i.children?.some((c) => current(c.href)) && 'ancestro']}>
+            {i.label}{i.children && <span class="sub-flecha"><Icon name="caret-down" /></span>}
+          </a>
+          {i.children && (
+            <ul class="sub">{i.children.map((c) => <li><a href={c.href} aria-current={current(c.href)}>{c.label}</a></li>)}</ul>
+          )}
+        </li>
+      ))}
+    </ul>
   </div>
   <button class="menu-boton" type="button" aria-expanded="false" aria-controls={id} aria-label="Menú"><Icon name="menu-bar" /><Icon name="close" /></button>
   <div class="menu-movil" id={id}>

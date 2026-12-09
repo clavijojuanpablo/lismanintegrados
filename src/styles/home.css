@@ -5,7 +5,7 @@
 .ini-cab-logo .w { z-index: 3; text-align: left; }
 .ini-cab .ini-cab-logo img { width: 100%; }
 .ini-cab-cert .w { padding: 25px 0 0 25px; }
-.ini-cab-cert img { width: 100%; }
+.ini-cab-cert img { width: 100%; max-width: 280px; }
 .ini-cab-menu .wrap { justify-content: flex-end; }
 @media (max-width: 1024px) {
   .ini-cab .wrap { align-content: center; align-items: center; }

@@ -1,44 +1,71 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import NavMenu from './NavMenu.astro';
 import SocialLinks from './SocialLinks.astro';
+import logo from '../assets/logo-lisman-integrados.svg?url';
 import aceem from '../assets/logo-aceem.png';
-import { EMAIL } from '../data/site';
+import sepe from '../assets/logos/sepe.png';
+import cam from '../assets/logos/comunidad-madrid-empleo.png';
+import kit from '../assets/logos/kit-digital.png';
+import { EMAIL, NAV } from '../data/site';
+
+const tel = '+34 682 33 00 00';
 const datos = [
-  { icon: 'phone-alt', text: '+34 682 33 00 00' },
-  { icon: 'envelope', text: EMAIL },
+  { icon: 'phone-alt', text: tel, href: `tel:${tel.replace(/\s/g, '')}` },
+  { icon: 'envelope', text: EMAIL, href: `mailto:${EMAIL}` },
   { icon: 'map-marker-alt', text: 'Avda. de los Pirineos, 9, 28703 San Sebastián de los Reyes, Madrid' },
+];
+const menu = NAV.flatMap((i) => i.children ?? [i]);
+const apoyos = [
+  { src: sepe, alt: 'Servicio Público de Empleo Estatal (SEPE)', h: 64 },
+  { src: cam, alt: 'Comunidad de Madrid. Dirección General del Servicio Público de Empleo. Consejería de Economía, Hacienda y Empleo', h: 58 },
+  { src: kit, alt: 'Kit Digital', h: 40 },
 ];
 ---
 <footer class="pie">
-  <div class="sec pie-sec">
-    <div class="row">
-      <div class="col" style="--w:33.333%;--wt:50%"><div class="wrap">
-        <div class="w pie-titulo" style="line-height:32px"><p>Grupolisman Integrados</p></div>
-        <div class="w pie-texto"><p>Centro Especial de Empleo con número de registro 438 y domiciliado en la Comunidad de Madrid. Pertenecemos a:</p></div>
-        <div class="w img pie-logo"><a href="https://www.aceem.org" target="_blank" rel="noopener"><Image src={aceem} alt="ACEEM" quality={95} /></a></div>
-      </div></div>
-      <div class="col pie-menu" style="--w:33.333%"><div class="wrap">
-        <div class="w pie-titulo pie-menu-titulo"><p>Menú</p></div>
-        <div class="w"><NavMenu id="menu-pie" label="Menú del pie" flat /></div>
-      </div></div>
-      <div class="col" style="--w:33.333%;--wt:50%"><div class="wrap">
-        <div class="w pie-titulo pie-contacto-titulo"><p>Contacto</p></div>
-        {datos.map((d) => (
-          <div class="w pie-dato">
-            <div><span class="icono"><Icon name={d.icon} /></span></div>
-            <div><h3>{d.text}</h3></div>
-          </div>
-        ))}
-        <div class="w pie-redes"><SocialLinks /></div>
-      </div></div>
+  <div class="pie-logos">
+    <div class="pie-in pie-logos-in">
+      <div class="pie-grupo">
+        <p class="pie-etiqueta">Pertenecemos a</p>
+        <a href="https://www.aceem.org" target="_blank" rel="noopener"><Image src={aceem} alt="ACEEM" height={44} quality={95} /></a>
+      </div>
+      <div class="pie-grupo pie-apoyos">
+        <p class="pie-etiqueta">Con el apoyo de</p>
+        <ul>{apoyos.map((l) => <li><Image src={l.src} alt={l.alt} height={l.h} densities={[1, 2]} quality={95} /></li>)}</ul>
+      </div>
     </div>
   </div>
-  <div class="sec pie-base">
-    <div class="row">
-      <div class="col" style="--w:50%"><div class="wrap wrap-mid"><div class="w">© Grupolisman Integrados 2024</div></div></div>
-      <div class="col" style="--w:50%"><div class="wrap wrap-mid"><div class="w"><p>Diseñado por <a href="http://www.somosconnection.com" target="_blank" rel="noopener">SOMOS CONNECTION</a></p></div></div></div>
+
+  <div class="pie-main">
+    <div class="pie-in pie-cols">
+      <div class="pie-marca">
+        <img src={logo} width="88" height="88" alt="" loading="lazy" />
+        <div>
+          <p class="pie-nombre">Grupolisman Integrados</p>
+          <p class="pie-texto">Centro Especial de Empleo con número de registro 438 y domiciliado en la Comunidad de Madrid.</p>
+        </div>
+      </div>
+      <nav class="pie-nav" aria-label="Menú del pie">
+        <p class="pie-titulo">Menú</p>
+        <ul>{menu.map((i) => <li><a href={i.href}>{i.label}</a></li>)}</ul>
+      </nav>
+      <div class="pie-contacto">
+        <p class="pie-titulo">Contacto</p>
+        <ul>
+          {datos.map((d) => (
+            <li><span class="icono"><Icon name={d.icon} /></span>{d.href ? <a href={d.href}>{d.text}</a> : <span>{d.text}</span>}</li>
+          ))}
+        </ul>
+        <div class="pie-redes"><SocialLinks /></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pie-base">
+    <div class="pie-in pie-base-in">
+      <p>© 2026 Grupolisman Integrados</p>
+      <p><a href="/transparencia/">Protección de datos y privacidad</a></p>
+      <p>Diseñado por <a href="http://www.somosconnection.com" target="_blank" rel="noopener">SOMOS CONNECTION</a></p>
     </div>
   </div>
 </footer>
