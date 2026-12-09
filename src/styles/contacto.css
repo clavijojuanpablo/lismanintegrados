@@ -4,8 +4,8 @@
 .con-texto { margin-top: -10px; color: var(--gris); }
 .con-redes .redes { --icono: 25px; --gap: 25px; --radio: 10%; --fondo-red: var(--azul); }
 .con-form { padding: 50px 25px 0; }
-.con-mapa { padding: 80px 50px; background: var(--fondo); }
-.con-mapa-in { display: grid; grid-template-columns: minmax(300px, 380px) 1fr; gap: 32px; max-width: 1240px; margin: 0 auto; }
+.con-mapa { padding: 90px 60px; background: var(--fondo); }
+.con-mapa-in { display: grid; grid-template-columns: minmax(300px, 380px) 1fr; gap: 32px; max-width: 1420px; margin: 0 auto; }
 .con-tarjeta { display: flex; flex-direction: column; padding: 40px 36px; border-radius: 20px; background: var(--azul); color: #fff; box-shadow: var(--sombra); }
 .con-eyebrow { margin: 0 0 6px; font: 700 12px/1 var(--f-texto); letter-spacing: .14em; text-transform: uppercase; color: var(--rosa); }
 .con-tarjeta h2 { margin: 0 0 24px; font: 700 30px/1.2 var(--f-quick); }
@@ -16,8 +16,8 @@
 .con-tarjeta a:not(.btn) { color: #fff; }
 .con-tarjeta a:not(.btn):hover { color: var(--rosa); }
 .con-llegar { align-self: flex-start; margin-top: auto; background: #fff; color: var(--azul); }
-.con-mapa-marco { min-height: 420px; overflow: hidden; border-radius: 20px; background: #e8ecf7; box-shadow: var(--sombra); }
-.con-mapa-marco iframe { display: block; width: 100%; height: 100%; min-height: 420px; border: 0; filter: saturate(.85); }
+.con-mapa-marco { min-height: 460px; overflow: hidden; border-radius: 20px; background: #e8ecf7; box-shadow: var(--sombra); }
+.con-mapa-marco iframe { display: block; width: 100%; height: 100%; min-height: 460px; border: 0; filter: saturate(.85); }
 @media (max-width: 1024px) {
   .con { padding: 25px 50px; }
   .con-mapa { padding: 50px 25px; }

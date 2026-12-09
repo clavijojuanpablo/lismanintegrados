@@ -1,20 +1,22 @@
 /* ---------- Organization chart ---------- */
 .org {
   --linea: #cdd4ee; --tallo: 32px; --cab: 44px; --pad: 18px;
-  position: relative; max-width: 1040px; margin: 0 auto; font-family: var(--f-texto);
+  --activo: var(--rosa-fuerte);
+  position: relative; margin: 50px 0 70px; font-family: var(--f-texto);
 }
 .org h3 { margin: 0; font: 700 17px/1.2 var(--f-quick); color: var(--azul); }
 .org ul { margin: 14px 0 0; padding: 0; list-style: none; }
-.org-card { position: relative; z-index: 1; padding: var(--pad); border: 1px solid #e6eaf6; border-radius: 16px; background: #fff; box-shadow: 0 12px 30px -18px rgba(21, 38, 136, .35); transition: transform .4s var(--suave), box-shadow .4s var(--suave); }
+.org-card { container-type: inline-size; position: relative; z-index: 1; padding: var(--pad); border: 1px solid #e6eaf6; border-radius: 16px; background: #fff; box-shadow: 0 12px 30px -18px rgba(21, 38, 136, .35); transition: transform .4s var(--suave), box-shadow .4s var(--suave); }
 .org-card:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -20px rgba(21, 38, 136, .45); }
 .org-cab { display: flex; align-items: center; gap: 12px; min-height: var(--cab); }
+.org-num { margin-left: auto; padding: 4px 10px; border-radius: 100em; background: var(--fondo); color: var(--azul); font-size: 12px; font-weight: 700; white-space: nowrap; }
 .org-ico { --icono: 18px; display: inline-flex; flex: 0 0 var(--cab); align-items: center; justify-content: center; height: var(--cab); border-radius: 12px; background: var(--fondo); color: var(--azul); font-size: 18px; }
 .org-ico .ico { margin: auto; }
 
 /* Top: Gerencia */
 .org-top { display: flex; justify-content: center; padding-bottom: var(--tallo); position: relative; }
 .org-top::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 2px; height: var(--tallo); background: var(--linea); transform: translateX(-50%); }
-.org-gerencia { display: flex; align-items: center; gap: 16px; min-width: 320px; padding: 22px 28px; border: 0; background: linear-gradient(135deg, var(--azul), #2b3fb3); color: #fff; box-shadow: 0 18px 40px -18px rgba(21, 38, 136, .6); }
+.org-gerencia { display: flex; align-items: center; gap: 16px; min-width: 360px; padding: 22px 28px; border: 0; background: linear-gradient(135deg, var(--azul), #2b3fb3); color: #fff; box-shadow: 0 18px 40px -18px rgba(21, 38, 136, .6); }
 .org-gerencia h3 { color: #fff; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
 .org-gerencia p { margin: 4px 0 0; font: 700 20px/1.2 var(--f-quick); }
 .org-gerencia .org-ico { flex-basis: 52px; height: 52px; border-radius: 50%; background: rgba(255, 255, 255, .14); color: var(--rosa); }
@@ -25,39 +27,58 @@
 .org-rama > .org-card { width: 100%; }
 .org-rama::before { content: ''; position: absolute; left: 50%; top: 0; width: 2px; height: var(--tallo); background: var(--linea); transform: translateX(-50%); }
 .org-rama::after { content: ''; position: absolute; top: 0; height: 2px; background: var(--linea); }
-.org-rama-apoyo::after { left: 50%; right: 0; }
-.org-rama-rrhh::after { left: 0; right: 50%; }
+/* Each branch's half of the bar ends under the Gerencia stem (50% of the chart; columns 57.45% / 42.55%). */
+.org-rama-apoyo::after { left: 50%; right: 12.97%; }
+.org-rama-rrhh::after { left: -17.5%; right: 50%; }
 .org-rama > .org-card + .org-card { margin-top: 30px; }
 .org-rama > .org-card + .org-card::before { content: ''; position: absolute; left: 50%; top: -31px; width: 2px; height: 30px; background: var(--linea); transform: translateX(-50%); }
 
 /* Area headers and the coordination link between them (dashed line at header height). */
 .org-area .org-ico { background: #fde8ef; color: var(--rosa-fuerte); }
 .org-rama-rrhh .org-area .org-ico { background: #f6e6f1; color: #a0457f; }
-/* Dots at both ends of the dashed coordination line. */
+/* Dots at both ends of the dashed coordination line, and one travelling between them. */
 .org-coord { position: absolute; z-index: 0; top: calc(var(--tallo) + var(--pad) + var(--cab) / 2); left: 57.45%; width: 64px; height: 0; transform: translateX(-50%); }
-.org-coord::before, .org-coord::after { content: ''; position: absolute; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--rosa-fuerte); }
+.org-coord::before, .org-coord::after, .org-coord i { content: ''; position: absolute; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--rosa-fuerte); }
 .org-coord::before { left: -4px; }
 .org-coord::after { right: -4px; }
+.org-coord i { left: -3px; top: -3px; width: 6px; height: 6px; background: #fff; box-shadow: 0 0 0 2px var(--rosa-fuerte); animation: org-viaje 2.6s ease-in-out infinite alternate; }
+@keyframes org-viaje { to { left: calc(100% - 3px); } }
 .org-ramas::before {
   content: ''; position: absolute; z-index: 0; top: calc(var(--tallo) + var(--pad) + var(--cab) / 2 - 1px); left: 20%; right: 20%;
   border-top: 2px dashed #e7a3bd;
 }
 
+/* Legend under Recursos Humanos */
+.org-rama > .org-leyenda { width: 100%; margin-top: 30px; padding: 18px 20px; border: 1px dashed #d5dbea; border-radius: 16px; font-size: 14px; color: var(--gris); }
+.org-leyenda p { display: flex; align-items: center; gap: 10px; margin: 0; }
+.org-leyenda p + p { margin-top: 8px; }
+.org-l-linea, .org-l-punteada { flex: 0 0 28px; height: 0; border-top: 2px solid var(--linea); }
+.org-l-punteada { border-top: 2px dashed #e7a3bd; }
+.org-leyenda .org-l-tip { margin-top: 12px; color: var(--texto); font-size: 13px; }
+@media (hover: none) { .org-l-tip { display: none !important; } }
+@media (max-width: 767px) { .org-rama > .org-leyenda { display: none; } }
+
 /* People */
 .org li { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; line-height: 1.3; color: #2c2c2c; }
 .org li + li { margin-top: 10px; }
-.org-ini { display: inline-flex; flex: 0 0 34px; align-items: center; justify-content: center; height: 34px; border-radius: 50%; background: var(--fondo); color: var(--azul); font-size: 12px; font-weight: 700; letter-spacing: .02em; }
+.org li { transition: color .2s; }
+.org li:hover { color: var(--azul); }
+.org li:hover .org-ini { background: var(--azul); color: #fff; transform: scale(1.08); }
+.org-ini { transition: background .25s, color .25s, transform .25s var(--suave); display: inline-flex; flex: 0 0 34px; align-items: center; justify-content: center; height: 34px; border-radius: 50%; background: var(--fondo); color: var(--azul); font-size: 12px; font-weight: 700; letter-spacing: .02em; }
 .org li:nth-child(3n + 2) .org-ini { background: #fde8ef; color: var(--rosa-fuerte); }
 .org li:nth-child(3n + 3) .org-ini { background: #f6e6f1; color: #a0457f; }
 .org-equipo ul { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+@container (min-width: 640px) { .org-equipo ul { grid-template-columns: repeat(3, 1fr); } }
+@container (max-width: 340px) { .org-equipo ul { grid-template-columns: 1fr; } }
 .org-equipo li + li { margin-top: 0; }
 .org-nota { margin: 8px 0 0; font-size: 14px; color: var(--texto); }
 
 @media (max-width: 1024px) {
   .org-ramas { grid-template-columns: 1.2fr 1fr; }
   .org-rama { padding-inline: 16px; }
-  .org-equipo ul { grid-template-columns: 1fr; }
-  .org-coord { left: 54.5%; width: 32px; }
+  .org-coord { left: 54.55%; width: 32px; }
+  .org-rama-apoyo::after { right: 8.33%; }
+  .org-rama-rrhh::after { left: -10%; }
 }
 @media (max-width: 767px) {
   .org-gerencia { min-width: 0; width: 100%; }
@@ -72,4 +93,27 @@
   .org-rama-rrhh::after { height: 100%; }
   .org-top::after { left: 0; transform: none; }
   .org-top { justify-content: flex-start; }
+}
+
+/* Lines draw in once the chart is visible. */
+.js .org .org-top::after, .js .org .org-rama::before, .js .org .org-rama > .org-card + .org-card::before { transform-origin: top; scale: 1 0; transition: scale .6s var(--suave), background .3s; }
+.js .org .org-rama::after { scale: 0 1; transition: scale .7s var(--suave) .3s, background .3s; }
+.js .org .org-rama-apoyo::after { transform-origin: right; }
+.js .org .org-rama-rrhh::after { transform-origin: left; }
+.js .org .org-rama::before { transition: scale .5s var(--suave) .8s, background .3s; }
+.js .org .org-rama > .org-card + .org-card::before { transition: scale .5s var(--suave) 1.1s, background .3s; }
+.js .org.org-visto .org-top::after, .js .org.org-visto .org-rama::before, .js .org.org-visto .org-rama::after,
+.js .org.org-visto .org-rama > .org-card + .org-card::before { scale: 1; }
+
+/* Hovering an area lights its path up to Gerencia and dims the other branch. */
+@media (hover: hover) and (min-width: 768px) {
+  .org-rama > * { transition: opacity .3s, transform .4s var(--suave), box-shadow .4s var(--suave), border-color .3s; }
+  .org:has(.org-rama:hover) .org-rama:not(:hover) > * { opacity: .5; }
+  .org:has(.org-rama:hover) .org-top::after, .org-rama:hover::before, .org-rama:hover::after { background: var(--activo); }
+  .org-rama:hover > .org-card:has(~ .org-card:hover)::before, .org-rama:hover > .org-card:hover::before { background: var(--activo); }
+  .org-rama:hover > .org-card:hover { border-color: #f3bfd2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .org .org-top::after, .js .org .org-rama::before, .js .org .org-rama::after, .js .org .org-rama > .org-card + .org-card::before { scale: 1; transition: none; }
+  .org-coord i { animation: none; }
 }

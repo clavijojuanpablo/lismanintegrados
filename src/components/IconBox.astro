@@ -1,11 +1,10 @@
 ---
+// Value card: icon in a tinted circle and a short title.
 import Icon from './Icon.astro';
-interface Props { icon: string; delay?: number; tight?: boolean }
-const { icon, delay, tight } = Astro.props;
+interface Props { icon: string; delay?: number }
+const { icon, delay } = Astro.props;
 ---
-<div class:list={['w w-auto valor', tight && 'valor-junto']} data-anim="fadeInUp" data-delay={delay} data-sin-movil>
-  <div>
-    <div><span class="icono"><Icon name={icon} /></span></div>
-    <div><h3><slot /></h3></div>
-  </div>
+<div class="w w-auto valor" data-anim="fadeInUp" data-delay={delay} data-sin-movil>
+  <span class="valor-ico"><Icon name={icon} /></span>
+  <h3><slot /></h3>
 </div>

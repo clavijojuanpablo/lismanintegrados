@@ -1,6 +1,6 @@
 ---
 title: "Inclusión laboral sin dramas: lo que pasa de verdad cuando derribas los mitos sobre la discapacidad"
-date: '2026-12-09T10:00:00'
+date: '2026-11-30T10:00:00'
 image: ../../assets/blog/inclusion-laboral-sin-dramas.jpg
 excerpt: "Son las 8:55 de la mañana. En una empresa cualquiera, hoy se incorpora un nuevo compañero con discapacidad. Y antes de que cruce la puerta, ya se ha montado un protocolo de emergencia digno de una película de desastres."
 ---

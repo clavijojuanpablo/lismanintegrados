@@ -36,6 +36,7 @@ const kind = (i: number) => (i === 0 ? 'org-area' : 'org-equipo');
             <div class="org-cab">
               <span class="org-ico"><Icon name={a.icon} /></span>
               <h3>{a.title}</h3>
+              {a.people && i > 0 && <span class="org-num">{a.people.length} {a.people.length === 1 ? 'persona' : 'personas'}</span>}
             </div>
             {a.people && (
               <ul>
@@ -47,8 +48,29 @@ const kind = (i: number) => (i === 0 ? 'org-area' : 'org-equipo');
             {a.note && <p class="org-nota">{a.note}</p>}
           </div>
         ))}
+        {b.cls === 'org-rama-rrhh' && (
+          <div class="org-leyenda" data-anim="fadeInUp" data-delay={next()}>
+            <p><span class="org-l-linea"></span>Dependencia jerárquica</p>
+            <p><span class="org-l-punteada"></span>Coordinación entre áreas</p>
+            <p class="org-l-tip">Pasa el ratón por un área para ver su línea de responsabilidad.</p>
+          </div>
+        )}
       </div>
     ))}
-    <span class="org-coord" aria-hidden="true"></span>
+    <span class="org-coord" aria-hidden="true"><i></i></span>
   </div>
 </figure>
+<script>
+  // Connector lines draw in when the chart scrolls into view.
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        e.target.classList.add('org-visto');
+        io.unobserve(e.target);
+      }
+    },
+    { rootMargin: '0px 0px -15% 0px' },
+  );
+  document.querySelectorAll('.org').forEach((el) => io.observe(el));
+</script>
