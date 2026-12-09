@@ -22,3 +22,15 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Copia guardada del sitio original (referencia)
+Nosotros - Grupo Lisman Integrados*
+
+# Paquete para subir a mano al hosting
+web-plesk.zip
+
+# Capturas sueltas en la raíz (no subir)
+/*.png
+/*.PNG
+/*.jpg
+/*.jpeg
