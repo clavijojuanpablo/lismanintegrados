@@ -152,6 +152,19 @@ button, input, select, textarea { font-family: inherit; font-size: 1rem; line-he
 .menu-boton[aria-expanded='false'] + .menu-movil { max-height: 0; overflow: hidden; transform: scaleY(0); visibility: hidden; }
 .menu-movil a { color: #33373d; font-weight: 500; }
 .menu-movil a:is(:hover, :focus, [aria-current]) { background: #3f444b; color: #fff; }
+.menu .menu-principal a.ancestro { color: var(--rosa); }
+.menu-principal a.ancestro::after { opacity: 1; }
+.sub-flecha { display: inline-flex; margin-left: 6px; font-size: 10px; }
+.menu-principal .sub {
+  position: absolute; top: 100%; left: 0; z-index: 10; display: block; min-width: 100%; width: max-content;
+  background: #fff; box-shadow: 0 6px 18px rgba(0, 0, 0, .12); opacity: 0; visibility: hidden; transition: .3s;
+}
+.menu-principal .con-sub:is(:hover, :focus-within) > .sub { opacity: 1; visibility: visible; }
+.menu-principal .sub li { display: block; }
+.menu .menu-principal .sub a { padding: 13px 20px; font-weight: 500; }
+.menu-principal .sub a::after { display: none; }
+.menu .menu-principal .sub a:is(:hover, :focus) { background: var(--azul); color: #fff; }
+.menu-movil .movil-sub { padding-left: 40px; }
 @media (max-width: 1024px) { .menu-principal { display: none; } }
 @media (min-width: 1025px) { .menu-boton, .menu-movil { display: none; } }
 

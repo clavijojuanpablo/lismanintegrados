@@ -2,13 +2,13 @@
 title: "No busco compasión, busco una oportunidad: carta de un trabajador con discapacidad"
 date: '2026-07-30T07:05:20'
 image: ../../assets/blog/no-busco-compasion-busco-una-oportunidad-carta-de-un-trabaja.png
-excerpt: "Este artículo no lo escribe GrupoLisman Integrados. Lo escribe uno de los nuestros. Nosotros solo le prestamos el blog. Porque hay cosas que solo se pueden contar desde dentro."
+excerpt: "Este artículo no lo escribe Grupolisman Integrados. Lo escribe uno de los nuestros. Nosotros solo le prestamos el blog. Porque hay cosas que solo se pueden contar desde dentro."
 ---
-<p>Este artículo no lo escribe GrupoLisman Integrados.</p>
+<p>Este artículo no lo escribe Grupolisman Integrados.</p>
 <p>Lo escribe uno de los nuestros. Nosotros solo le prestamos el blog. Porque hay cosas que solo se pueden contar desde dentro.</p>
 <p>&nbsp;</p>
 <p><strong>Si estás leyendo esto, es para ti. Sea quien seas.</strong></p>
-<p>Me llamo Juan. Trabajo en GrupoLisman Integrados. Y esta es mi carta.</p>
+<p>Me llamo Juan. Trabajo en Grupolisman Integrados. Y esta es mi carta.</p>
 <p><strong>&nbsp;</strong></p>
 <p><strong>SI TÚ TAMBIÉN VIVES ESTO, ESTO ES PARA TI.</strong></p>
 <p>No sé cómo se llama tu enfermedad. La mía llegó sin pedir permiso. No fue un accidente, fue un desgaste lento. Un día te cuesta subir un escalón, al otro, te cansas por atarte los zapatos. Hasta que un médico le pone un nombre y, sin querer, ese nombre te pone una etiqueta a ti: discapacidad física.</p>
@@ -22,7 +22,7 @@ excerpt: "Este artículo no lo escribe GrupoLisman Integrados. Lo escribe uno de
 <p>Sé lo que estás pensando cuando ves en un currículum «certificado de discapacidad». Piensas en bajas, piensas en problemas, piensas en adaptaciones caras, piensas en «¿podrá seguir el ritmo?».</p>
 <p>Lo sé porque yo también fui empresario de mi propia vida y me hacía las mismas preguntas.</p>
 <p>&nbsp;</p>
-<p>Te voy a responder con lo que soy ahora, como trabajador de GrupoLisman Integrados.</p>
+<p>Te voy a responder con lo que soy ahora, como trabajador de Grupolisman Integrados.</p>
 <p>No vas a contratar una discapacidad, vas a contratar a una persona que lleva años entrenando, sin saberlo, las habilidades que más buscas en el mercado: resiliencia, adaptación al cambio, superación, constancia y lealtad.</p>
 <p>&nbsp;</p>
 <p>¿Sabes lo que es levantarte cada día sabiendo que tu cuerpo te va a poner trabas y aun así ir a trabajar con una sonrisa? Eso es compromiso y, eso no se aprende en un curso.</p>
@@ -40,11 +40,11 @@ excerpt: "Este artículo no lo escribe GrupoLisman Integrados. Lo escribe uno de
 <p>La próxima vez que veas a alguien con muletas, con una prótesis, en silla de ruedas o con una movilidad reducida, no pienses «pobrecito». Piensa «¿dónde trabajará? ¿Qué será lo que mejor hace?». Cambiar esa mirada, aunque sea un segundo, ya es inclusión.</p>
 <p>&nbsp;</p>
 <p>Soy Juan, tengo una discapacidad física por una enfermedad y trabajo.</p>
-<p>Trabajo en&nbsp;<strong><span style="color: #0000ff;"><a style="color: #0000ff;" href="/">GrupoLisman Integrado</a>s</span>, un Centro Especial de Empleo </strong>que no me dio trabajo por pena, me dio trabajo porque valía para ello.</p>
+<p>Trabajo en&nbsp;<strong><span style="color: #0000ff;"><a style="color: #0000ff;" href="/">Grupolisman Integrados</a></span>, un Centro Especial de Empleo </strong>que no me dio trabajo por pena, me dio trabajo porque valía para ello.</p>
 <p>Y hoy, por primera vez en mucho tiempo, no siento que tengo una discapacidad trabajando. Siento que tengo un trabajo, a secas. Como todo el mundo.</p>
 <p>&nbsp;</p>
 <p>Gracias por leer mi historia hasta el final.</p>
-<p><strong>– Juan,</strong> <strong>Trabajador de GrupoLisman Integrados.</strong></p>
-<p><strong><em><br>Desde GrupoLisman:</em></strong><em>&nbsp;Historias como la de Juan David son nuestra razón de ser. Si su carta te ha removido algo, haz algo con eso.</em></p>
+<p><strong>– Juan,</strong> <strong>Trabajador de Grupolisman Integrados.</strong></p>
+<p><strong><em><br>Desde Grupolisman Integrados:</em></strong><em>&nbsp;Historias como la de Juan David son nuestra razón de ser. Si su carta te ha removido algo, haz algo con eso.</em></p>
 <p><strong><em>Si buscas empleo:</em></strong><em>&nbsp;<span style="color: #0000ff;"><a style="color: #0000ff;" href="/#curriculum"><span style="text-decoration: underline;">Entra aquí.</span></a></span> Tenemos&nbsp;<strong>oportunidades laborales para personas con discapacidad </strong>&nbsp;y queremos conocer tu talento, no tu diagnóstico.</em></p>
 <p><strong><em>Si eres una empresa: </em></strong><em><span style="text-decoration: underline;"><span style="color: #0000ff; text-decoration: underline;"><a style="color: #0000ff; text-decoration: underline;" href="/contacto/">Hablemos</a></span></span> de cómo podemos ayudarte a crecer a través de la inclusión laboral. Ser socialmente responsable nunca fue tan rentable.</em></p>

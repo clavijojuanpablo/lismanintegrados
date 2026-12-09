@@ -1,12 +1,17 @@
 export const SITE_NAME = 'Grupolisman Integrados';
 export const EMAIL = 'info@grupolismanintegrados.com';
 
-export const NAV = [
+export interface NavItem { href: string; label: string; children?: NavItem[] }
+
+export const NAV: NavItem[] = [
   { href: '/', label: 'Inicio' },
   { href: '/nosotros/', label: '¿Quiénes somos?' },
   { href: '/rse/', label: 'RSE' },
-  { href: '/transparencia/', label: 'Transparencia' },
-  { href: '/transparencia-e-informacion-organizativa/', label: 'Transparencia e información organizativa' },
+  {
+    href: '/transparencia/',
+    label: 'Transparencia',
+    children: [{ href: '/transparencia-e-informacion-organizativa/', label: 'Transparencia e información organizativa' }],
+  },
   { href: '/publicaciones/', label: 'Publicaciones' },
   { href: '/contacto/', label: 'Contacto' },
 ];

@@ -1,18 +1,40 @@
 ---
 import Icon from './Icon.astro';
 import { NAV } from '../data/site';
-interface Props { id: string; label?: string }
-const { id, label = 'Menú principal' } = Astro.props;
+interface Props {
+  id: string;
+  label?: string;
+  /** Show sub-items as normal entries (footer). */
+  flat?: boolean;
+}
+const { id, label = 'Menú principal', flat = false } = Astro.props;
 const path = Astro.url.pathname;
 const current = (href: string) =>
   path === href || (href === '/publicaciones/' && /^\/publicaciones\/\d+\/$/.test(path)) ? 'page' : undefined;
+const flatNav = NAV.flatMap((i) => [i, ...(i.children ?? [])]);
+const isSub = (href: string) => NAV.some((i) => i.children?.some((c) => c.href === href));
 ---
 <nav class="menu" aria-label={label}>
   <div class="menu-principal">
-    <ul>{NAV.map((i) => <li><a href={i.href} aria-current={current(i.href)}>{i.label}</a></li>)}</ul>
+    {flat ? (
+      <ul>{flatNav.map((i) => <li><a href={i.href} aria-current={current(i.href)}>{i.label}</a></li>)}</ul>
+    ) : (
+      <ul>
+        {NAV.map((i) => (
+          <li class:list={[i.children && 'con-sub']}>
+            <a href={i.href} aria-current={current(i.href)} class:list={[i.children?.some((c) => current(c.href)) && 'ancestro']}>
+              {i.label}{i.children && <span class="sub-flecha"><Icon name="caret-down" /></span>}
+            </a>
+            {i.children && (
+              <ul class="sub">{i.children.map((c) => <li><a href={c.href} aria-current={current(c.href)}>{c.label}</a></li>)}</ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    )}
   </div>
   <button class="menu-boton" type="button" aria-expanded="false" aria-controls={id} aria-label="Menú"><Icon name="menu-bar" /><Icon name="close" /></button>
   <div class="menu-movil" id={id}>
-    <ul>{NAV.map((i) => <li><a href={i.href} aria-current={current(i.href)}>{i.label}</a></li>)}</ul>
+    <ul>{flatNav.map((i) => <li><a class:list={[isSub(i.href) && 'movil-sub']} href={i.href} aria-current={current(i.href)}>{i.label}</a></li>)}</ul>
   </div>
 </nav>

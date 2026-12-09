@@ -7,7 +7,7 @@ excerpt: "Llevas el currículum impreso. Has repasado cada respuesta. Y justo an
 <article><p>Llevas el currículum impreso. Has repasado cada respuesta. Y justo antes de entrar, aparece esa pregunta que pesa más que todas las demás: <strong>¿cuándo digo lo del certificado?</strong></p>
 <p>Si tienes un certificado de discapacidad igual o superior al 33%, conoces esa duda. No es miedo. Es el cansancio de tener que explicar algo que no te define.</p>
 <p>Queremos decirte algo claro desde el principio: una entrevista de trabajo no es un examen médico. Es una conversación sobre tu talento, tu experiencia y lo que puedes aportar.</p>
-<p>En <span style="color: #0000ff;"><a style="color: #0000ff;" href="/" target="_blank" rel="noopener noreferrer"><strong>GRUPOLISMAN INTEGRADOS</strong></a>,</span> como Centro Especial de Empleo, trabajamos cada día para que los procesos de selección sean espacios de respeto, equidad y transparencia. Queremos compartir contigo pautas prácticas para que afrontes tu próxima entrevista de trabajo con discapacidad con confianza y seguridad.</p>
+<p>En <span style="color: #0000ff;"><a style="color: #0000ff;" href="/" target="_blank" rel="noopener noreferrer"><strong>Grupolisman Integrados</strong></a>,</span> como Centro Especial de Empleo, trabajamos cada día para que los procesos de selección sean espacios de respeto, equidad y transparencia. Queremos compartir contigo pautas prácticas para que afrontes tu próxima entrevista de trabajo con discapacidad con confianza y seguridad.</p>
 <h2>1. Tu currículum debe hablar de competencias, no de etiquetas</h2>
 <p>Tu currículum es tu carta de presentación profesional. No necesitas detallar tu diagnóstico ni el porcentaje de tu discapacidad en cada experiencia laboral.</p>
 <p><strong>Haz esto:</strong></p>
@@ -31,12 +31,12 @@ excerpt: "Llevas el currículum impreso. Has repasado cada respuesta. Y justo an
 <p><strong>Recordatorio clave:</strong> Tu certificado de discapacidad respalda tus derechos de acceso al empleo en igualdad de condiciones; tus competencias y tu actitud son las que te abren la puerta profesional.</p>
 <h2>4. Busca procesos de selección justos y transparentes</h2>
 <p>No todos los entornos están preparados para evaluar el talento sin sesgos. Por eso, acudir a un Centro Especial de Empleo te garantiza que serás evaluado por profesionales que entienden la diversidad.</p>
-<p><strong>En GRUPOLISMAN INTEGRADOS hacemos las cosas de forma diferente:</strong></p>
+<p><strong>En Grupolisman Integrados hacemos las cosas de forma diferente:</strong></p>
 <ul><li>Evaluamos tu perfil según tus capacidades y aspiraciones reales.</li><li>Te acompañamos en la adaptación del puesto de trabajo con ajustes razonables.</li><li>Realizamos un seguimiento continuo para asegurar tu bienestar y tu crecimiento profesional.</li></ul>
 <p>Somos especialistas en empleo inclusivo.</p>
 <h2>Tu trayectoria importa y tu talento suma</h2>
 <p>Si estás buscando una oportunidad laboral adaptada a tu perfil, con garantías de inclusión real y donde se valore lo que sabes hacer, queremos conocerte.</p>
-<p>En GRUPOLISMAN INTEGRADOS creemos que el talento no entiende de etiquetas.</p>
+<p>En Grupolisman Integrados creemos que el talento no entiende de etiquetas.</p>
 <p><strong>¿Quieres formar parte de nuestro equipo?</strong></p>
-<p>Envía tu CV a nuestro equipo de selección en GRUPOLISMAN INTEGRADOS:<br><span style="color: #0000ff;"><a style="color: #0000ff;" href="mailto:info@grupolismanintegrados.com">info@grupolismanintegrados.com</a></span></p>
+<p>Envía tu CV a nuestro equipo de selección en Grupolisman Integrados:<br><span style="color: #0000ff;"><a style="color: #0000ff;" href="mailto:info@grupolismanintegrados.com">info@grupolismanintegrados.com</a></span></p>
 </article><p></p>
