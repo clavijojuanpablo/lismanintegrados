@@ -7,8 +7,8 @@
   --rosa-suave: #f2d4d733;
   --azul-suave: #1526880f;
   --magenta: #d70091;
-  /* Dusty rose from --rosa, dark enough for text and states on white (contrast 5.2:1) */
-  --rosa-fuerte: #b8455f;
+  /* Raspberry pink for text and states on white (contrast 5.9:1) */
+  --rosa-fuerte: #c2185b;
   --sombra: 0 10px 30px -12px rgba(21, 38, 136, .25);
   --suave: cubic-bezier(.22, 1, .36, 1);
   --gris: #54595f;
@@ -106,7 +106,7 @@ a:is(:hover, :focus-visible) > .encoge, .encoge:hover { transform: scale(1.03); 
   background: var(--azul); color: #fff;
   font: 600 15px/1 var(--f-roboto); text-align: center; transition: background .3s, transform .3s var(--suave), box-shadow .3s; cursor: pointer;
 }
-.btn:hover, .btn:focus-visible { background: var(--rosa-fuerte); color: #fff; transform: translateY(-2px); box-shadow: 0 8px 20px -8px rgba(184, 69, 95, .6); }
+.btn:hover, .btn:focus-visible { background: var(--rosa-fuerte); color: #fff; transform: translateY(-2px); box-shadow: 0 8px 20px -8px rgba(194, 24, 91, .55); }
 .btn:active { transform: none; }
 .btn-pildora { border-radius: 100em; padding: 15px 37px; }
 
