@@ -1,15 +1,16 @@
 ---
-import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Divider from '../components/Divider.astro';
 import Waves from '../components/Waves.astro';
 import ContactForm from '../components/ContactForm.astro';
 import SocialLinks from '../components/SocialLinks.astro';
-import fondo from '../assets/fondo-reunion.png';
+import Icon from '../components/Icon.astro';
+import { EMAIL } from '../data/site';
 import '../styles/contacto.css';
 
-const bg = await getImage({ src: fondo, format: 'webp' });
 const direccion = 'Avda. de los Pirineos, 9, 28703 San Sebastián de los Reyes, Madrid';
+const tel = '+34 682 33 00 00';
+const comoLlegar = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(direccion)}`;
 ---
 
 <Base
@@ -31,10 +32,21 @@ const direccion = 'Avda. de los Pirineos, 9, 28703 San Sebastián de los Reyes, 
     </div>
   </section>
 
-  <section class="sec con-mapa" style={`background-image:url(${bg.src})`}>
-    <div class="overlay"></div>
-    <div class="row"><div class="col"><div class="wrap wrap-mid">
-      <div class="w"><iframe loading="lazy" src={`https://maps.google.com/maps?q=${encodeURIComponent(direccion)}&t=m&z=15&output=embed&iwloc=near`} title={direccion}></iframe></div>
-    </div></div></div>
+  <section class="sec con-mapa" aria-labelledby="donde">
+    <div class="con-mapa-in">
+      <div class="con-tarjeta" data-anim="fadeInUp">
+        <p class="con-eyebrow">Visítanos</p>
+        <h2 id="donde">Dónde estamos</h2>
+        <ul>
+          <li><span class="icono"><Icon name="map-marker-alt" /></span><span>{direccion}</span></li>
+          <li><span class="icono"><Icon name="phone-alt" /></span><a href={`tel:${tel.replace(/s/g, '')}`}>{tel}</a></li>
+          <li><span class="icono"><Icon name="envelope" /></span><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+        </ul>
+        <a class="btn btn-pildora con-llegar" href={comoLlegar} target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+      <div class="con-mapa-marco" data-anim="fadeInUp" data-delay="150">
+        <iframe loading="lazy" src={`https://maps.google.com/maps?q=${encodeURIComponent(direccion)}&t=m&z=16&output=embed&iwloc=near`} title={`Mapa: ${direccion}`}></iframe>
+      </div>
+    </div>
   </section>
 </Base>
