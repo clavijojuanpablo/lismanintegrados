@@ -48,13 +48,6 @@ const kind = (i: number) => (i === 0 ? 'org-area' : 'org-equipo');
             {a.note && <p class="org-nota">{a.note}</p>}
           </div>
         ))}
-        {b.cls === 'org-rama-rrhh' && (
-          <div class="org-leyenda" data-anim="fadeInUp" data-delay={next()}>
-            <p><span class="org-l-linea"></span>Dependencia jerárquica</p>
-            <p><span class="org-l-punteada"></span>Coordinación entre áreas</p>
-            <p class="org-l-tip">Pasa el ratón por un área para ver su línea de responsabilidad.</p>
-          </div>
-        )}
       </div>
     ))}
     <span class="org-coord" aria-hidden="true"><i></i></span>

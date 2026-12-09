@@ -48,16 +48,6 @@
   border-top: 2px dashed #e7a3bd;
 }
 
-/* Legend under Recursos Humanos */
-.org-rama > .org-leyenda { width: 100%; margin-top: 30px; padding: 18px 20px; border: 1px dashed #d5dbea; border-radius: 16px; font-size: 14px; color: var(--gris); }
-.org-leyenda p { display: flex; align-items: center; gap: 10px; margin: 0; }
-.org-leyenda p + p { margin-top: 8px; }
-.org-l-linea, .org-l-punteada { flex: 0 0 28px; height: 0; border-top: 2px solid var(--linea); }
-.org-l-punteada { border-top: 2px dashed #e7a3bd; }
-.org-leyenda .org-l-tip { margin-top: 12px; color: var(--texto); font-size: 13px; }
-@media (hover: none) { .org-l-tip { display: none !important; } }
-@media (max-width: 767px) { .org-rama > .org-leyenda { display: none; } }
-
 /* People */
 .org li { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; line-height: 1.3; color: #2c2c2c; }
 .org li + li { margin-top: 10px; }
