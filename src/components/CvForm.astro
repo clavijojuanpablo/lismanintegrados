@@ -1,6 +1,6 @@
 ---
 import '../styles/forms.css';
-import Select from './Select.astro';
+import Opciones from './Opciones.astro';
 import { EMAIL } from '../data/site';
 const phone = '[0-9\(\)#&+*\-=.\s]+';
 ---
@@ -13,12 +13,12 @@ const phone = '[0-9\(\)#&+*\-=.\s]+';
       <label for="cv">Adjunta tu CV en formato .PDF / .DOC / .DOCX / JPG</label>
       <input type="file" id="cv" name="cv" data-label="CV" accept=".pdf,.doc,.docx,.jpg,.jpeg" required />
     </div>
-    <Select id="interes" label="Está interesado en:" multiple options={['Limpieza', 'Auxiliar de Servicios', 'Jardinería', 'Socorrista', 'Mantenimiento']} />
-    <Select id="turnos" label="Turnos de preferencia:" multiple options={['Solo días', 'Rotativos', 'Solo noches', 'Solo fines de semana', 'Solo Festivos']} />
-    <Select id="certificado" label="¿Certificado de discapacidad en vigor?" required options={['Si', 'No']} />
-    <Select id="sepe" label="¿Está actualmente apuntado en el Sepe?" required options={['Si', 'No']} />
-    <Select id="trabajando" label="¿Está actualmente trabajando?" required options={['Si', 'No']} />
-    <Select id="zona" label="Zona de preferencia" required options={['Norte', 'Noreste', 'Noroeste', 'Centro', 'Sureste', 'Suroeste']} />
+    <Opciones id="interes" label="Está interesado en:" multiple options={['Limpieza', 'Auxiliar de Servicios', 'Jardinería', 'Socorrista', 'Mantenimiento']} />
+    <Opciones id="turnos" label="Turnos de preferencia:" multiple options={['Solo días', 'Rotativos', 'Solo noches', 'Solo fines de semana', 'Solo Festivos']} />
+    <Opciones id="certificado" label="¿Certificado de discapacidad en vigor?" required options={['Sí', 'No']} />
+    <Opciones id="sepe" label="¿Está actualmente apuntado en el Sepe?" required options={['Sí', 'No']} />
+    <Opciones id="trabajando" label="¿Está actualmente trabajando?" required options={['Sí', 'No']} />
+    <Opciones id="zona" label="Zona de preferencia" required options={['Norte', 'Noreste', 'Noroeste', 'Centro', 'Sureste', 'Suroeste']} />
     <div class="campo"><textarea name="comentario" data-label="Comentario adicional" rows="4" placeholder="Comentario adicional:" aria-label="Comentario adicional"></textarea></div>
     <div class="campo campo-check"><span><input type="checkbox" id="privacidad" name="privacidad" required /> <label for="privacidad">Acepto la <a href="/transparencia/" target="_blank">política de privacidad</a></label></span></div>
     <input class="trampa" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" />

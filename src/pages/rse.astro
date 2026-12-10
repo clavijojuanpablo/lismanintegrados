@@ -5,7 +5,6 @@ import Divider from '../components/Divider.astro';
 import IconBox from '../components/IconBox.astro';
 import Waves from '../components/Waves.astro';
 import mujer from '../assets/rse-mujer.jpg';
-import marco from '../assets/rse-marco.jpg';
 import '../styles/rse.css';
 ---
 
@@ -38,8 +37,7 @@ import '../styles/rse.css';
         </div>
       </div></div>
       <div class="col rse-imagen" style="--w:46.598%;--wt:100%"><div class="wrap">
-        <div class="w img rse-foto" data-anim="fadeInUp"><Image src={mujer} alt="Mujer con una prótesis en la pierna usa un portátil en el sofá" quality={85} loading="eager" /></div>
-        <div class="w w-abs img rse-marco" data-anim="fadeInRight" data-delay="1000"><div><Image src={marco} alt="" loading="eager" /></div></div>
+        <div class="w img rse-foto" data-anim="fadeInUp"><span class="rse-foto-in"><Image src={mujer} alt="Mujer con una prótesis en la pierna usa un portátil en el sofá" quality={85} loading="eager" /></span></div>
       </div></div>
     </div>
   </section>

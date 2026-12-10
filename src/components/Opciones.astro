@@ -1,0 +1,17 @@
+---
+// Choice group shown as tappable chips: radios for one answer, checkboxes when several are allowed.
+interface Props { id: string; label: string; options: string[]; multiple?: boolean; required?: boolean }
+const { id, label, options, multiple, required } = Astro.props;
+const name = label.replace(/:$/, '');
+---
+<fieldset class="campo opciones">
+  <legend>{name}{multiple && <span class="opciones-ayuda">Puedes elegir varias</span>}</legend>
+  <div class:list={['chips', multiple ? 'chips-multi' : 'chips-uno']}>
+    {options.map((o, i) => (
+      <label class="chip">
+        <input type={multiple ? 'checkbox' : 'radio'} name={id} value={o} data-label={name} required={!multiple && required && i === 0} />
+        <span>{o}</span>
+      </label>
+    ))}
+  </div>
+</fieldset>
