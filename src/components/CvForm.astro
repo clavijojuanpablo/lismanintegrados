@@ -5,7 +5,12 @@ import { EMAIL } from '../data/site';
 const phone = '[0-9\(\)#&+*\-=.\s]+';
 ---
 <form id="form-cv" data-form data-endpoint={import.meta.env.PUBLIC_CV_ENDPOINT} data-email={EMAIL} data-subject="Trabaja con nosotros" method="post" enctype="multipart/form-data" aria-label="Trabaja con nosotros">
-  <div class="campos">
+  <div class="pasos-cab" data-pasos-cab hidden>
+    <span class="pasos-num">Paso <b data-paso-num>1</b> de 2</span>
+    <span class="pasos-titulo" data-paso-titulo>Tus datos y tu CV</span>
+    <span class="pasos-barra" aria-hidden="true"><i></i></span>
+  </div>
+  <div class="campos paso" data-paso="1" data-titulo="Tus datos y tu CV">
     <div class="campo campo-50"><input size="1" type="text" name="nombre" data-label="Nombre" placeholder="Nombre" aria-label="Nombre" autocomplete="name" required /></div>
     <div class="campo campo-50"><input size="1" type="tel" name="telefono" data-label="Teléfono" placeholder="Número de teléfono" aria-label="Número de teléfono" autocomplete="tel" pattern={phone} title="Solo números y signos de teléfono (#, -, *, etc.)." required /></div>
     <div class="campo"><input size="1" type="email" name="email" data-label="Email" placeholder="Email" aria-label="Email" autocomplete="email" required /></div>
@@ -15,6 +20,9 @@ const phone = '[0-9\(\)#&+*\-=.\s]+';
     </div>
     <Opciones id="interes" label="Está interesado en:" multiple options={['Limpieza', 'Auxiliar de Servicios', 'Jardinería', 'Socorrista', 'Mantenimiento']} />
     <Opciones id="turnos" label="Turnos de preferencia:" multiple options={['Solo días', 'Rotativos', 'Solo noches', 'Solo fines de semana', 'Solo Festivos']} />
+    <div class="campo campo-enviar paso-nav" data-paso-nav hidden><button class="btn btn-pildora" type="button" data-siguiente>Siguiente<span aria-hidden="true">→</span></button></div>
+  </div>
+  <div class="campos paso" data-paso="2" data-titulo="Tu situación actual">
     <Opciones id="certificado" label="¿Certificado de discapacidad en vigor?" required options={['Sí', 'No']} />
     <Opciones id="sepe" label="¿Está actualmente apuntado en el Sepe?" required options={['Sí', 'No']} />
     <Opciones id="trabajando" label="¿Está actualmente trabajando?" required options={['Sí', 'No']} />
@@ -22,7 +30,7 @@ const phone = '[0-9\(\)#&+*\-=.\s]+';
     <div class="campo"><textarea name="comentario" data-label="Comentario adicional" rows="4" placeholder="Comentario adicional:" aria-label="Comentario adicional"></textarea></div>
     <div class="campo campo-check"><span><input type="checkbox" id="privacidad" name="privacidad" required /> <label for="privacidad">Acepto la <a href="/transparencia/" target="_blank">política de privacidad</a></label></span></div>
     <input class="trampa" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" />
-    <div class="campo campo-enviar"><button class="btn btn-pildora" type="submit">Enviar</button></div>
+    <div class="campo campo-enviar"><button class="btn-atras" type="button" data-atras hidden><span aria-hidden="true">←</span> Atrás</button><button class="btn btn-pildora" type="submit">Enviar</button></div>
   </div>
   <p class="form-aviso" role="status" hidden></p>
 </form>

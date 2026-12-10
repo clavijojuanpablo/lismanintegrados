@@ -47,6 +47,21 @@
 .campo-enviar .btn { font-size: 1rem; min-height: 40px; padding: 0 1rem; }
 .campo-enviar .btn-pildora { padding: 15px 37px; }
 .campo-enviar .btn[disabled] { opacity: .6; cursor: default; }
+/* Steps */
+.paso[hidden], .pasos-cab[hidden], [data-paso-nav][hidden], .btn-atras[hidden] { display: none; }
+.paso:not([hidden]) { animation: aparece .4s var(--suave); }
+.paso + .paso { margin-top: 17px; }
+.pasos-cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 24px; font-family: var(--f-texto); }
+.pasos-cab:focus { outline: 0; }
+.pasos-num { padding: 3px 10px; border-radius: 100em; background: #fde8ef; color: var(--rosa-fuerte); font-size: 12px; font-weight: 600; }
+.pasos-num b { font-weight: 700; }
+.pasos-titulo { font-size: 17px; font-weight: 700; color: var(--azul); }
+.pasos-barra { flex-basis: 100%; height: 4px; margin-top: 10px; border-radius: 4px; background: #e6eaf6; overflow: hidden; }
+.pasos-barra i { display: block; height: 100%; border-radius: inherit; background: var(--azul); transform: scaleX(var(--progreso, .5)); transform-origin: left; transition: transform .5s var(--suave); }
+.paso-nav .btn span, .campo-enviar .btn span { margin-left: 8px; }
+.campo-enviar:has(.btn-atras:not([hidden])) { justify-content: space-between; align-items: center; }
+.btn-atras { padding: 10px 4px; border: 0; background: none; color: var(--texto); font: 600 15px var(--f-texto); cursor: pointer; }
+.btn-atras:hover { color: var(--azul); }
 .trampa { display: none !important; }
 .form-aviso { font: 400 16px/1.2 var(--f-roboto); margin: 10px 0; }
 .form-aviso[data-tipo='ok'] { color: #3f8f3f; }

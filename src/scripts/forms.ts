@@ -65,6 +65,41 @@ for (const form of document.querySelectorAll<HTMLFormElement>('form[data-form]')
   });
 }
 
+// Multi-step forms: each .paso[data-paso] is a step; without JS every step stays visible.
+for (const form of document.querySelectorAll<HTMLFormElement>('form[data-form]')) {
+  const steps = [...form.querySelectorAll<HTMLElement>('.paso[data-paso]')];
+  if (steps.length < 2) continue;
+  const head = form.querySelector<HTMLElement>('[data-pasos-cab]')!;
+  const num = head.querySelector<HTMLElement>('[data-paso-num]')!;
+  const title = head.querySelector<HTMLElement>('[data-paso-titulo]')!;
+  let current = 0;
+
+  const show = (index: number, focus: boolean) => {
+    current = index;
+    steps.forEach((step, i) => (step.hidden = i !== index));
+    num.textContent = String(index + 1);
+    title.textContent = steps[index].dataset.titulo ?? '';
+    head.style.setProperty('--progreso', String((index + 1) / steps.length));
+    if (!focus) return;
+    if (form.getBoundingClientRect().top < 0) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    head.focus({ preventScroll: true }); // screen readers hear the new step without a field looking pre-selected
+  };
+
+  // Valid only if every field of the step passes; the browser shows the message on the first that fails.
+  const valid = (step: HTMLElement) =>
+    [...step.querySelectorAll<HTMLInputElement>('input, textarea')].every((field) => field.reportValidity());
+
+  head.hidden = false;
+  head.tabIndex = -1;
+  head.setAttribute('aria-live', 'polite');
+  for (const el of form.querySelectorAll<HTMLElement>('[data-paso-nav], [data-atras]')) el.hidden = false;
+  form.querySelectorAll('[data-siguiente]').forEach((button) =>
+    button.addEventListener('click', () => valid(steps[current]) && show(current + 1, true)),
+  );
+  form.querySelector('[data-atras]')?.addEventListener('click', () => show(current - 1, true));
+  show(0, false);
+}
+
 // Coming back from the history cache would leave the renamed fields: start clean.
 addEventListener('pageshow', (event) => {
   if (event.persisted) location.reload();
