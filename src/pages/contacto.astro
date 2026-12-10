@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Divider from '../components/Divider.astro';
-import Waves from '../components/Waves.astro';
 import ContactForm from '../components/ContactForm.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import Icon from '../components/Icon.astro';
@@ -18,15 +17,15 @@ const comoLlegar = `https://www.google.com/maps/dir/?api=1&destination=${encodeU
   title="Contacto"
   description="¿Quieres contactarte con nosotros, tienes una pregunta o sugerencia o deseas tener más información sobre oportunidades de empleo o cómo incorporar a tu plantilla a personas con discapacidad?"
 >
-  <Waves top={46} />
   <section class="sec con">
+    <Shape icon="circle" class="con-f1" anim="fadeInUp" slow />
+    <Shape icon="square-outline" class="con-f4" anim="rotateInUpRight" slow />
     <div class="row">
       <div class="col" style="--w:53.402%"><div class="wrap">
         <div class="w titulo con-titulo"><h1>CONTACTO</h1></div>
         <Divider class="con-div" center="mobile" />
         <div class="w texto con-texto"><p>¿Quieres contactarte con nosotros, tienes una pregunta o sugerencia o deseas tener más información sobre oportunidades de empleo o cómo incorporar a tu plantilla a personas con discapacidad?&nbsp;</p></div>
         <div class="w con-redes"><SocialLinks /></div>
-        <Shape icon="square" class="con-f1" anim="rotateInUpLeft" slow />
       </div></div>
       <div class="col" style="--w:46.598%"><div class="wrap">
         <div class="w con-form"><ContactForm /></div>

@@ -2,8 +2,8 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Divider from '../components/Divider.astro';
+import Shape from '../components/Shape.astro';
 import IconBox from '../components/IconBox.astro';
-import Waves from '../components/Waves.astro';
 import mujer from '../assets/rse-mujer.jpg';
 import '../styles/rse.css';
 ---
@@ -12,8 +12,9 @@ import '../styles/rse.css';
   title="RSE"
   description="Grupolisman Integrados es un centro especial de empleo que tiene como objetivo la inserción laboral de personas con discapacidad en el mercado ordinario de trabajo."
 >
-  <Waves top={100} />
   <section class="sec rse">
+    <Shape icon="circle" class="rse-f1" anim="fadeInUp" slow />
+    <Shape icon="square-outline" class="rse-f2" anim="rotateInUpRight" slow />
     <div class="row">
       <div class="col" style="--w:53.402%;--wt:100%"><div class="wrap">
         <div class="w titulo rse-titulo"><h1>RESPONSABILIDAD SOCIAL EMPRESARIAL</h1></div>

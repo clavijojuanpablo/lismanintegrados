@@ -1,13 +1,23 @@
-.rse { padding: 100px 50px 0; }
+.rse { padding: 100px 50px 0; overflow: clip; }
+/* Corner shapes kept outside the text area. */
+.rse-f1 { --icono: 300px; --color: #fde8ef; left: -210px; top: 38%; z-index: -1; }
+.rse-f2 { --icono: 130px; --giro: 18deg; --color: #f3bfd2; right: -40px; top: 40px; z-index: -1; }
+.rse .row { isolation: isolate; }
 .rse-titulo h1 { font: inherit; margin: 0; }
 .rse-div { --dw: 30%; --dmt: -10px; }
 .rse-foto { z-index: 10; margin-top: -20px; }
 /* Pink block tied to the photo (behind it, offset down and right); it drifts a little while scrolling. */
 .rse-foto-in { position: relative; display: inline-block; width: 75%; isolation: isolate; }
 .rse-foto-in::before {
-  content: ''; position: absolute; inset: 56px -44px -44px 56px; z-index: -1; border-radius: 24px; background: var(--rosa);
+  content: ''; position: absolute; inset: 28px -24px -24px 28px; z-index: -1; border-radius: 24px; background: var(--rosa);
 }
 .rse-foto img { display: block; width: 100%; height: clamp(420px, 63vh, 640px); object-fit: cover; border-radius: 20px; }
+/* Desktop: the photo spans the full height of the text column. */
+@media (min-width: 1025px) {
+  .rse-imagen > .wrap { display: block; padding: 10px 34px 34px 40px; }
+  .rse-foto, .rse-foto-in { display: block; width: 100%; height: 100%; margin-top: 0; }
+  .rse-foto img { height: 100%; min-height: 520px; object-position: 35% center; }
+}
 .rse2 { padding: 50px 50px 100px; }
 .rse-ambitos { margin-top: 25px; }
 .rse-ambitos.rse-ambitos { margin-bottom: 50px; }
@@ -23,6 +33,7 @@
   .rse-imagen .wrap { margin-top: 0; padding-top: 50px; }
   .rse-foto { margin-top: 0; }
   .rse-foto-in { width: calc(100% - 30px); }
-  .rse-foto-in::before { inset: 30px -20px -20px 30px; }
+  .rse-foto-in::before { inset: 20px -16px -16px 20px; }
+  .rse-f1, .rse-f2 { display: none; }
   .rse2 { padding: 50px 15px; }
 }

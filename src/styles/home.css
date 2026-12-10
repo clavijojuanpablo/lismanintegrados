@@ -176,20 +176,12 @@
 .premio-titulo h2 { font: inherit; margin: 0; }
 .premio-texto { font-family: var(--f-roboto); color: #272727; }
 .premio-texto a { color: var(--enlace); }
-/* Gallery link card */
-.premio-galeria {
-  display: flex; align-items: center; gap: 16px; max-width: 460px; padding: 14px 18px 14px 14px; border: 1px solid #e6eaf6; border-radius: 18px;
-  background: #fff; color: var(--azul); box-shadow: 0 12px 30px -20px rgba(21, 38, 136, .4); transition: transform .4s var(--suave), box-shadow .4s, border-color .3s;
-}
-.premio-galeria:hover { color: var(--azul); transform: translateY(-3px); border-color: #f3bfd2; box-shadow: 0 20px 40px -22px rgba(194, 24, 91, .45); }
-.premio-galeria-ico { display: inline-flex; flex: 0 0 52px; align-items: center; justify-content: center; height: 52px; border-radius: 14px; background: #fde8ef; color: var(--rosa-fuerte); font-size: 20px; transition: background .3s, color .3s; }
-.premio-galeria:hover .premio-galeria-ico { background: var(--rosa-fuerte); color: #fff; }
-.premio-galeria-ico .ico, .premio-galeria-flecha .ico { margin: auto; }
-.premio-galeria-txt { display: flex; flex-direction: column; gap: 3px; font-family: var(--f-texto); }
-.premio-galeria-txt strong { font-size: 16px; }
-.premio-galeria-txt small { font-size: 13px; color: var(--texto); }
-.premio-galeria-flecha { display: inline-flex; margin-left: auto; font-size: 14px; transition: transform .3s var(--suave); }
-.premio-galeria:hover .premio-galeria-flecha { transform: translateX(4px); }
+/* Gallery link: quiet text link */
+.premio-galeria { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; font: 600 14px/1.4 var(--f-texto); color: var(--texto); }
+.premio-galeria .ico { font-size: 13px; color: var(--rosa-fuerte); }
+.premio-galeria .ico:last-child { font-size: 11px; color: currentColor; transition: transform .3s var(--suave); }
+.premio-galeria:hover { color: var(--rosa-fuerte); }
+.premio-galeria:hover .ico:last-child { transform: translateX(3px); }
 @media (max-width: 1024px) {
   .premio-sup { line-height: 3.8em; }
   .premio-sup.premio-sup { margin-bottom: -20px; }
