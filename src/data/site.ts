@@ -1,5 +1,7 @@
 export const SITE_NAME = 'Grupolisman Integrados';
 export const EMAIL = 'info@grupolismanintegrados.com';
+/** Inbox that receives both web forms (contact and CV); EMAIL stays as the public contact address. */
+export const FORMS_EMAIL = 'web@sgo.grupolisman.com';
 
 export interface NavItem { href: string; label: string; children?: NavItem[] }
 

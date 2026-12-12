@@ -1,10 +1,10 @@
 ---
 import '../styles/forms.css';
 import Opciones from './Opciones.astro';
-import { EMAIL } from '../data/site';
+import { FORMS_EMAIL } from '../data/site';
 const phone = '[0-9\(\)#&+*\-=.\s]+';
 ---
-<form id="form-cv" data-form data-endpoint={import.meta.env.PUBLIC_CV_ENDPOINT} data-email={EMAIL} data-subject="Trabaja con nosotros" method="post" enctype="multipart/form-data" aria-label="Trabaja con nosotros">
+<form id="form-cv" data-form data-endpoint={import.meta.env.PUBLIC_CV_ENDPOINT} data-email={FORMS_EMAIL} data-subject="Web · Candidatura (Trabaja con nosotros)" method="post" enctype="multipart/form-data" aria-label="Trabaja con nosotros">
   <div class="pasos-cab" data-pasos-cab hidden>
     <span class="pasos-num">Paso <b data-paso-num>1</b> de 2</span>
     <span class="pasos-titulo" data-paso-titulo>Tus datos y tu CV</span>
